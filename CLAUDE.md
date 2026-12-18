@@ -21,6 +21,7 @@
 | `docs/research-02-tokeny-typografia.md` | Словник для нових записів L-17…L-36 і категорії M (43 терміни з джерелами) |
 | `docs/research-02-sources/` | Сирі перевірені таблиці: EN-цитати, PL-відповідники, код-рев'ю |
 | `tools/check-data.js` · `tools/engine.js` · `tools/screens.js` | Перевірка даних · стенд рушія в node · скриншоти 390 px і зони дотику |
+| `widget-termin-dnia/` | Віджет iPhone «Термін дня» (Claude-віджет): 5 термінів на день, EN → PL → UA. Дані — копія з `DATA` (без B-04), прогрес окремий від застосунку |
 
 ## Структура коду в `index.html`
 

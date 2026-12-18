@@ -1,0 +1,7 @@
+# Згенеровано перевіркою віджета (check.mjs) — не джерело
+*.svg
+index.html
+preview.json
+start.js
+kept/
+.rounds.json

@@ -1,0 +1,15 @@
+{
+  "level": 2,
+  "use": "personal",
+  "core": "today's UI term: EN name as the question, reveal shows the PL term and a short UA explanation; next term; 5 terms a day with progress",
+  "asked": "",
+  "theme": false,
+  "build": "word",
+  "things": ["flashcard", "dotted-grid demo well", "entry code chip A·01", "dictionary entry", "keyboard key cap", "component layer tag"],
+  "ideas": [
+    {"name": "Dotted well card", "body": "the EN term sits in a pale dotted-grid well like the app's demo wells; after reveal the PL term appears in PCB green under it", "holds": "brass code chip = entry id, well = EN question, green line = PL answer, 5 dots = today's progress", "detail": "no live demo, no category icon", "own": false, "ground": "#F3F4F1, #FFFFFF, #0B5C43, #8A6516; dark #15191B", "type": "default", "rows": "none", "fit": 5, "calm": false},
+    {"name": "Index card flip", "body": "one paper index card with a ruled line: front shows EN, back shows PL and the explanation", "holds": "card face = EN or PL, ruled line = explanation", "detail": "no paper texture", "own": false, "ground": "#FFFFFF, #E9ECF2, #1F3A93; dark #121419", "type": "default", "rows": "none", "fit": 4, "calm": false},
+    {"name": "Key cap", "body": "the EN term printed on one large keyboard key, the PL term as the key's second legend", "holds": "main legend = EN, small legend = PL", "detail": "no keyboard around it", "own": false, "ground": "#DDE3EA, #FFFFFF, #2B2F36; dark #1B1E23", "type": "rounded", "rows": "none", "fit": 2, "calm": false},
+    {"name": "Calm white", "body": "white card, ink EN name, gray code, one green for the PL term and the progress", "holds": "EN = title, PL = green line, progress = small count", "detail": "no shapes at all", "own": false, "ground": "#FFFFFF, #15191B, #0B5C43; dark #15191B", "type": "default", "rows": "none", "fit": 4, "calm": true}
+  ]
+}
