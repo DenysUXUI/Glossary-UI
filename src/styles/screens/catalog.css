@@ -7,11 +7,11 @@ body[data-view="cat"] .l-cathead,body[data-view="cat"] .l-masthead{display:block
 .l-cathead{max-width:var(--page);margin:0 auto;padding:var(--sp-6) var(--sp-5) 0}
 .l-cathead .l-pagehead{flex-direction:row;align-items:baseline;justify-content:space-between;margin:0}
 .l-count{font-size:var(--fs-small);color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap}
-.l-masthead{position:sticky;top:0;z-index:50;background:var(--bg);box-shadow:0 1px 0 var(--divider)}
+.l-masthead{position:sticky;top:0;z-index:var(--z-sticky);background:var(--bg);box-shadow:0 1px 0 var(--divider)}
 .l-masthead-in{max-width:var(--page);margin:0 auto;padding:var(--sp-3) var(--sp-5)}
 .l-search{position:relative;display:block}
 .l-search .l-i{position:absolute;left:var(--sp-3);top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--text-2);pointer-events:none}
-.l-search .l-field{padding-left:40px}
+.l-search .l-field{padding-left:var(--sp-10)}
 .l-chips{
   display:flex;gap:var(--sp-2);overflow-x:auto;scrollbar-width:none;
   margin:var(--sp-3) calc(-1 * var(--sp-5)) 0;padding:2px var(--sp-5) var(--sp-1);

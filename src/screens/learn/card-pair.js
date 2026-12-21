@@ -17,7 +17,7 @@ export function renderPairCard(){
     <div class="l-prompt"><div class="l-big" lang="en">${esc(e.en)}</div>
       <div class="l-alt" lang="pl">${esc(e.pl)}</div></div>
     <div class="l-pairbar"><p class="l-hint" id="fbk" role="status">Który to? Te pojęcia najłatwiej pomylić.</p></div>
-    <div class="l-opts">${opts.map((o,i)=>`<div class="l-optdemo" data-id="${o.id}"><div class="l-optview"><div class="inner" inert>${uniq(o.d, "-o" + i)}</div></div><button type="button" class="l-optpick" aria-label="Wariant ${i+1}"></button></div>`).join("")}</div>
+    <div class="l-opts">${opts.map((o,i)=>`<div class="l-optdemo" data-id="${o.id}"><div class="l-optview"><div class="l-optinner" inert>${uniq(o.d, "-o" + i)}</div></div><button type="button" class="l-optpick" aria-label="Wariant ${i+1}"></button></div>`).join("")}</div>
     <div class="l-next" id="nxbox"></div>`});
   const nodes = [].slice.call(view.querySelectorAll(".l-optdemo"));
   nodes.forEach(n => n.querySelector(".l-optpick").onclick = () => {

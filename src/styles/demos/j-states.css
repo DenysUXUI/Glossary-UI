@@ -4,11 +4,6 @@
 .st-h{background:#0A4E39}
 .st-f{outline:2px solid var(--ink);outline-offset:2px}
 .st-a{background:#083F2E}
-.anat{position:relative;padding:14px 0}
-.anat .b{position:relative}
-.anat .mk{
-  position:absolute;font:500 9px var(--mono);color:var(--brass);white-space:nowrap;
-}
 .tok{font:400 11px var(--mono);width:100%;max-width:250px}
 .tok div{display:flex;gap:8px;align-items:center;padding:3.5px 0;border-bottom:1px solid var(--line-soft)}
 .tok div:last-child{border-bottom:0}

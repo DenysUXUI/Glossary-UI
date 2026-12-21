@@ -44,7 +44,7 @@ export function renderProgress(){
       </div>`).join("")}
     </div>
     <h2 class="l-label">Słabe punkty</h2>
-    ${weak.length ? `<div class="l-card l-list">${weak.map(e=>`<div class="l-weakitem"><span class="l-wn"><span lang="en">${esc(e.en)}</span> · <span lang="pl">${esc(e.pl)}</span></span><span class="l-wc">${lapsesOf(e)} ${plural(lapsesOf(e),"błąd","błędy","błędów")}</span></div>`).join("")}</div>`
+    ${weak.length ? `<div class="l-card l-list">${weak.map(e=>`<div class="l-weakitem"><span><span lang="en">${esc(e.en)}</span> · <span lang="pl">${esc(e.pl)}</span></span><span class="l-wc">${lapsesOf(e)} ${plural(lapsesOf(e),"błąd","błędy","błędów")}</span></div>`).join("")}</div>`
       : '<p class="l-help">Na razie pusto. Tu trafią pojęcia, przy których pomylisz się w powtórce co najmniej 2 razy.</p>'}
     <h2 class="l-label">Kopia zapasowa</h2>
     <div class="l-tools">

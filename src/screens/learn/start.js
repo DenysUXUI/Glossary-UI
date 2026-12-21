@@ -33,11 +33,11 @@ export function renderStart(){
        end: ICON.chev})}
      <h2 class="l-label">Tryb nauki</h2>
      <div class="l-modes">
-       ${rowHTML({id:"m-new", cls:"l-mode", icon:ICON.plus, iconCls:"l-ico--solid", disabled:!n,
+       ${rowHTML({id:"m-new", icon:ICON.plus, iconCls:"l-ico--solid", disabled:!n,
          title:"Nowe pojęcia", note:"Najpierw wybierasz, czego chcesz się uczyć", end:rowNumHTML(Math.min(NEW_LEN,n))})}
-       ${rowHTML({id:"m-rev", cls:"l-mode", icon:ICON.repeat, disabled:!d,
+       ${rowHTML({id:"m-rev", icon:ICON.repeat, disabled:!d,
          title:"Powtórka", note:revNote, end:rowNumHTML(Math.min(REV_LEN,d))})}
-       ${rowHTML({id:"m-pair", cls:"l-mode", icon:ICON.pair, disabled:!pairs,
+       ${rowHTML({id:"m-pair", icon:ICON.pair, disabled:!pairs,
          title:"Co jest co?", note: pairs
            ? "Pojęcia, które najłatwiej pomylić · bez wpływu na postęp"
            : "Wybrane kategorie nie mają takich zestawów", end:rowNumHTML(Math.min(PAIR_LEN,pairs))})}

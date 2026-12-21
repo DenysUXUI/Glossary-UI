@@ -24,7 +24,7 @@ export function renderPicker(){
           note:`${DATA.length} ${plural(DATA.length,"pojęcie","pojęcia","pojęć")}`, on:!selection})}
         ${ORDER.map(categoryRow).join("")}
       </div>
-      <p class="l-pickhint">Wybór dotyczy wszystkich trzech trybów. Katalog pokazuje wszystko niezależnie od tego ustawienia.</p>
+      <p class="l-help">Wybór dotyczy wszystkich trzech trybów. Katalog pokazuje wszystko niezależnie od tego ustawienia.</p>
     </div>`;
   document.getElementById("pk-done").onclick = go.start;
   view.querySelectorAll(".l-catitem").forEach(b => b.onclick = () => {

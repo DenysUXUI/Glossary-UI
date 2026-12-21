@@ -105,7 +105,7 @@
 }
 .l-optview{position:relative;height:120px;overflow:hidden;background:var(--surface-sunken);transition:background-color var(--dur-fast) var(--ease)}
 /* центр через translate: відсотковий margin-top рахується від ширини й зсував демо вгору */
-.l-optview .inner{
+.l-optinner{
   position:absolute;left:50%;top:50%;width:133.34%;height:133.34%;
   transform:translate(-50%,-50%) scale(.75);
   display:flex;align-items:center;justify-content:center;pointer-events:none;

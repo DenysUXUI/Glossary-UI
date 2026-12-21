@@ -67,3 +67,5 @@
 }
 .hcard .hd{display:flex;gap:8px;align-items:center;margin-bottom:6px}
 .hcard p{margin:0;font-size:11px;color:var(--muted);line-height:1.42}
+/* на папері навести не можна — підказку видно одразу */
+@media print{.tip{opacity:1!important}}

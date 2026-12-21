@@ -21,8 +21,8 @@ export function renderLearnCard(e){
     ${promptHTML(e)}
     <div class="l-hint">Powiedz po polsku — potem sprawdź się.</div>
     <div class="l-ways" id="ways">
-      <button class="l-btn l-btn--secondary l-way" id="w-eye">${ICON.eye}<span>Pokaż</span></button>
-      <button class="l-btn l-btn--secondary l-way" id="w-kbd">${ICON.kbd}<span>Napisz</span></button>
+      <button class="l-btn l-btn--secondary" id="w-eye">${ICON.eye}<span>Pokaż</span></button>
+      <button class="l-btn l-btn--secondary" id="w-kbd">${ICON.kbd}<span>Napisz</span></button>
     </div>`});
   byId("w-eye").onclick = () => reveal(e, null);
   byId("w-kbd").onclick = () => typeMode(e);
