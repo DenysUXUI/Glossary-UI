@@ -1,5 +1,5 @@
 // Усі швидкі перевірки одним запуском: npm run check
-// Окрема: npm run check -- data   (code · data · design · tests)
+// Окрема: npm run check -- data   (code · data · design · docs · tests)
 // Полагодити те, що лагодиться саме: npm run check -- --fix
 // Коли все гаразд — по рядку на перевірку. Попередження видно з прапорцем --warn або коли є помилки.
 import { spawnSync } from "node:child_process";
@@ -17,6 +17,7 @@ const ALL = {
   code: () => import("./checks/code.js"),
   data: () => import("./checks/data.js"),
   design: () => import("./checks/design.js"),
+  docs: () => import("./checks/docs.js"),
   tests: () => tests
 };
 
@@ -36,6 +37,6 @@ for(const name of names.length ? names : Object.keys(ALL)){
   errors.forEach(e => console.log("   ❌ " + e));
   if(errors.length || all || names.length) warns.forEach(w => console.log("   ⚠️  " + w));
 }
-if(failed) console.log(`\nПомилок: ${failed}. Правила: DESIGN.md (дизайн), docs/content.md (дані), docs/architecture.md (код).`);
+if(failed) console.log(`\nПомилок: ${failed}. Правила: DESIGN.md (дизайн), docs/content.md (дані), docs/architecture.md (код), docs/README.md (документи).`);
 else if(warned && !names.length && !all) console.log("Попередження: npm run check -- --warn");
 process.exit(failed ? 1 : 0);

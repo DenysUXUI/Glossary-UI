@@ -1,5 +1,5 @@
-// Модулі src/: імпорти існують і не забуті, шари не порушено, кілець немає, файли не розростаються
-import { execFileSync } from "node:child_process";
+// Модулі: синтаксис, імпорти існують і не забуті, шари не порушено, кілець немає, файли не розростаються
+import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, globSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 
@@ -9,6 +9,7 @@ const MAX_LINES = 300;                     // довший файл — знак
 const LAYERS = ["lib", "data", "engine", "ui", "screens"];   // кожен шар бачить лише себе й тих, хто ліворуч
 const rel = p => relative(ROOT, p).split("\\").join("/");
 const layerOf = f => LAYERS.indexOf(f.split("/")[1]);        // src/engine/… → 2; src/main.js → -1
+const screenOf = f => (f.match(/^src\/screens\/(\w+)/) || [])[1];     // learn · catalog · progress · nav · tabs
 const noComments = src => src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[\s;{}(,])\/\/.*$/gm, "$1");
 
 /* що модуль віддає назовні */
@@ -34,6 +35,18 @@ function importsOf(src){
   return out;
 }
 
+/* Розбирає файли, нічого не запускаючи. Без цього помилку в модулі, якого не торкаються тести, видно лише в браузері */
+function syntaxErrors(files){
+  const script = `const vm = require("node:vm"), fs = require("node:fs");
+    for(const f of process.argv.slice(1)) try { new vm.SourceTextModule(fs.readFileSync(f, "utf8")); } catch { console.log(f); }`;
+  const node = args => spawnSync(process.execPath, args, {cwd: ROOT, encoding: "utf8"});
+  const broken = node(["--experimental-vm-modules", "--no-warnings", "--input-type=commonjs", "-e", script, ...files]).stdout.split("\n").filter(Boolean);
+  return broken.map(f => {                     // рядок і причину скаже сам Node
+    const {stderr} = node(["--check", f]);
+    return `${f}:${(stderr.match(/:(\d+)\n/) || [])[1]}: ${(stderr.match(/SyntaxError: .*/) || ["не читається"])[0]}`;
+  });
+}
+
 /* Чуже ім'я використано, а імпорту немає. Браузер покаже це лише тоді, коли відкриєш саме той екран */
 function forgotten(src, names){
   const code = noComments(src).replace(/^(?:import|export)\s[^;]*?from[^;]*;/gm, "");
@@ -45,8 +58,8 @@ function forgotten(src, names){
 }
 
 export function run({fix} = {}){
-  const errors = [], warns = [];
-  const files = globSync("{src,design-system}/**/*.js", {cwd: ROOT}).map(f => f.split("\\").join("/")).sort();
+  const js = pattern => globSync(pattern, {cwd: ROOT}).map(f => f.split("\\").join("/")).sort();
+  const files = js("{src,design-system}/**/*.js"), errors = syntaxErrors([...files, ...js("{tools,tests,.claude}/**/*.js")]), warns = [];
   const sources = new Map(files.map(f => [f, readFileSync(join(ROOT, f), "utf8")]));
   const graph = new Map(), exported = new Set([...sources].filter(([f]) => !f.startsWith("src/data/entries/")).flatMap(([, src]) => [...exportsOf(src)]));
 
@@ -65,11 +78,19 @@ export function run({fix} = {}){
       if(f.startsWith("src/") && layerOf(f) >= 0 && layerOf(target) > layerOf(f))
         errors.push(`${f}: шар ${LAYERS[layerOf(f)]} не може імпортувати ${LAYERS[layerOf(target)]} (${target}). Напрямок: ${LAYERS.join(" ← ")}`);
       if(f.startsWith("src/ui/") && target.startsWith("src/engine/")) errors.push(`${f}: компонент не читає engine (${target}). Дані він отримує аргументом: тоді його видно в галереї в будь-якому стані`);
+      if(screenOf(f) && screenOf(target) && screenOf(f) !== screenOf(target) && screenOf(f) !== "tabs" && screenOf(target) !== "nav")
+        errors.push(`${f}: один екран не імпортує інший (${target}). Перехід — через go із src/screens/nav.js`);
       if(f.startsWith("src/") && target.startsWith("design-system/")) errors.push(`${f}: застосунок не залежить від галереї (${target})`);
     }
     if(!f.startsWith("src/data/entries/")){          // у записах лише тексти й демо
       const known = new Set([...exportsOf(src), ...importsOf(src).flatMap(i => [...i.names, i.whole])]);
       forgotten(src, [...exported].filter(n => !known.has(n))).forEach(n => errors.push(`${f}: ${n} використано без імпорту`));
+    }
+    if(f.startsWith("src/")){
+      const plain = noComments(src);
+      if(/^(?:(?:export )?(?:const|let)\b[^\n]*=\s*)?await\b/m.test(plain)) errors.push(`${f}: await поза функцією. Старт застосунку чекав би на нього`);
+      if(/\bimport\(/.test(plain)) errors.push(`${f}: import() посеред роботи. Збірка складає все в один файл, імпортуй угорі`);
+      if(/<[^>]*\son[a-z]+=/.test(plain)) errors.push(`${f}: обробник усередині HTML. Модулі таких функцій не бачать, додай його в JavaScript`);
     }
     if(/^src\/(lib|data|engine)\//.test(f) && /\b(document|window)\b/.test(noComments(src).replace(/`[\s\S]*?`|"[^"\n]*"/g, "")))
       errors.push(`${f}: шар ${f.split("/")[1]} не торкається сторінки (document, window) — інакше його не перевірити без браузера`);
@@ -77,7 +98,7 @@ export function run({fix} = {}){
 
   /* файл є на диску, але git його ігнорує: у репозиторій і на сайт він не потрапить */
   try {
-    const seen = new Set(execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "src", "design-system"], {cwd: ROOT, encoding: "utf8"}).split("\n"));
+    const seen = new Set(execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "src", "design-system"], {cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"]}).split("\n"));
     globSync("{src,design-system}/**/*.*", {cwd: ROOT}).map(f => f.split("\\").join("/")).filter(f => !seen.has(f))
       .forEach(f => errors.push(`${f}: git ігнорує цей файл, перевір .gitignore`));
   } catch { warns.push("не вдалось запитати git, чи всі файли потраплять у репозиторій"); }
