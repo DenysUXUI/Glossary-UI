@@ -1,5 +1,6 @@
-# Знімки з npm run screens. Скісна риска на початку обов'язкова: без неї git пропускає й src/screens/
+# Знімки з npm run screens і зібраний сайт. Скісна риска на початку обов'язкова: без неї git пропускає й src/screens/
 /screens/
+/_site/
 node_modules/
 .DS_Store
 

@@ -62,7 +62,11 @@
 <link rel="modulepreload" href="src/ui/store-warning.js">
 <link rel="modulepreload" href="src/main.js">
 <!-- /модулі -->
-<script type="module" src="src/main.js" onerror="document.getElementById('loadfail').hidden=false"></script>
+<script type="module" src="src/main.js"></script>
+<script>
+/* Стартовий екран малює main.js. Якщо після завантаження він порожній, щось не прийшло або впало: кажемо про це */
+addEventListener("load", () => { document.getElementById("loadfail").hidden = document.getElementById("v-learn").childElementCount > 0; });
+</script>
 </head>
 <body data-view="learn">
 

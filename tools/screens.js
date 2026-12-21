@@ -2,6 +2,7 @@
 //   npm run screens                        усі екрани → screens/
 //   npm run screens -- --desktop           те саме на 1280 px
 //   npm run screens -- --against main      що змінилось на вигляд порівняно з main → screens/diff/
+//   npm run screens -- --site              перевірити зібраний сайт _site/ (спершу npm run build)
 // Час і випадковість зафіксовані, тому два запуски дають однакові картинки.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -14,11 +15,17 @@ const ROOT = resolve(import.meta.dirname, "..");
 const args = process.argv.slice(2);
 const ref = args.includes("--against") ? args[args.indexOf("--against") + 1] || "main" : null;
 const desktop = args.includes("--desktop");
+const source = args.includes("--site") ? join(ROOT, "_site") : ROOT;
 
-function browserLib(){
+/* Playwright керує браузером. У хмарній сесії Claude Code він стоїть разом зі своїм Chromium,
+   деінде беремо playwright-core з npm ci і звичайний Chrome */
+async function openBrowser(){
   const require = createRequire(import.meta.url);
-  for(const at of ["playwright", "/opt/node22/lib/node_modules/playwright"]) try { return require(at).chromium; } catch { /* шукаємо далі */ }
-  console.error("Немає Playwright (керує браузером). У хмарній сесії Claude Code він уже є.\nНа своєму комп'ютері: npm i -g playwright && npx playwright install chromium");
+  const at = path => { try { return require(path).chromium; } catch { return null; } };
+  const ready = at("/opt/node22/lib/node_modules/playwright"), own = at("playwright-core");
+  if(ready) return ready.launch();
+  if(own) return own.launch({channel:"chrome"});
+  console.error("Немає Playwright (керує браузером). Спершу: npm ci. Ще потрібен встановлений Google Chrome.");
   process.exit(2);
 }
 
@@ -114,8 +121,8 @@ const out = join(ROOT, "screens"); mkdirSync(out, {recursive:true});
 readdirSync(out).filter(f => f.endsWith(".png")).forEach(f => rmSync(join(out, f)));   // лише власні знімки
 rmSync(join(out, "diff"), {recursive:true, force:true});
 
-const browser = await browserLib().launch();
-const now = await serve(0, ROOT);
+const browser = await openBrowser();
+const now = await serve(0, source);
 const {shots, problems} = await shoot(browser, `http://127.0.0.1:${now.port}`);
 for(const n in shots) writeFileSync(join(out, n + ".png"), shots[n]);
 console.log(`Знято екранів: ${Object.keys(shots).length} із ${Object.keys(SCENES).length} → screens/`);

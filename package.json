@@ -9,6 +9,11 @@
     "start": "node tools/serve.js",
     "check": "node tools/check.js",
     "test": "node --test --test-reporter=dot \"tests/*.test.js\"",
-    "screens": "node tools/screens.js"
+    "screens": "node tools/screens.js",
+    "build": "node tools/build.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1"
   }
 }

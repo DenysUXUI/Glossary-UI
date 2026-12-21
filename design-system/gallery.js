@@ -9,7 +9,7 @@ import { pick, readDesign, readTokens } from "./read.js";
 import { stories } from "./stories.js";
 
 const load = async path => {
-  const r = await fetch(path);
+  const r = await fetch(path, {cache:"no-cache"});      // щоразу перепитує сервер: правила й токени мають бути свіжі
   if(!r.ok) throw new Error(`${path}: ${r.status}`);
   return r.text();
 };
@@ -75,7 +75,7 @@ const walk = rules => [...rules].forEach(r => {
   else if(/:(hover|active|focus)/.test(r.selectorText || ""))
     exposed.push(r.cssText.replace(/:focus-visible|:focus/g, ".is-focus").replace(/:(hover|active)/g, ".is-$1"));
 });
-[...document.styleSheets].filter(x => x.href && x.href.startsWith(location.origin)).forEach(x => walk(x.cssRules));
+[...document.styleSheets].filter(x => !x.href || x.href.startsWith(location.origin)).forEach(x => walk(x.cssRules));
 document.head.append(Object.assign(document.createElement("style"), {textContent:exposed.join("\n")}));
 
 /* перемикач мови й копіювання терміна працюють як у застосунку */
