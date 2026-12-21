@@ -1,0 +1,28 @@
+/* Єдина точка входу для стилів: її підключають і застосунок, і жива галерея design-system/.
+   Порядок важливий: значення → база → компоненти → екрани → демо → друк. */
+
+@import url("tokens.css");
+@import url("base.css");
+@import url("components.css");
+
+@import url("screens/shell.css");
+@import url("screens/catalog.css");
+@import url("screens/learn.css");
+@import url("screens/progress.css");
+
+@import url("demos/tokens.css");
+@import url("demos/primitives.css");
+@import url("demos/a-actions.css");
+@import url("demos/b-inputs.css");
+@import url("demos/c-selection.css");
+@import url("demos/d-navigation.css");
+@import url("demos/e-containers.css");
+@import url("demos/f-overlays.css");
+@import url("demos/g-feedback.css");
+@import url("demos/h-content.css");
+@import url("demos/i-ecommerce.css");
+@import url("demos/j-states.css");
+@import url("demos/k-spacing.css");
+@import url("demos/l-typography.css");
+
+@import url("print.css");

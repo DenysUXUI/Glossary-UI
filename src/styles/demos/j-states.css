@@ -1,0 +1,27 @@
+/* Демо · J Стани й анатомія. Розмітка — src/data/entries/j-states.js */
+.states{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;max-width:270px}
+.states .b{font-size:11.5px;padding:7px 11px}
+.st-h{background:#0A4E39}
+.st-f{outline:2px solid var(--ink);outline-offset:2px}
+.st-a{background:#083F2E}
+.anat{position:relative;padding:14px 0}
+.anat .b{position:relative}
+.anat .mk{
+  position:absolute;font:500 9px var(--mono);color:var(--brass);white-space:nowrap;
+}
+.tok{font:400 11px var(--mono);width:100%;max-width:250px}
+.tok div{display:flex;gap:8px;align-items:center;padding:3.5px 0;border-bottom:1px solid var(--line-soft)}
+.tok div:last-child{border-bottom:0}
+.tok b{width:15px;height:15px;border-radius:2px;flex:0 0 auto;border:1px solid rgba(0,0,0,.12)}
+.tok span{margin-left:auto;color:var(--muted)}
+.target{position:relative;display:grid;place-items:center;padding:12px}
+.target .hit{position:absolute;width:44px;height:44px;border:1.5px dashed var(--brass);border-radius:var(--r)}
+.target .ico{width:20px;height:20px;background:var(--pcb);border-radius:3px}
+.elev{display:flex;gap:9px;align-items:flex-end}
+.elev div{width:44px;height:38px;background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--r);display:grid;place-items:center;font:500 9px var(--mono);color:var(--muted)}
+.elev div.e1{box-shadow:0 1px 2px rgba(20,24,26,.09)}
+.elev div.e2{box-shadow:0 3px 8px rgba(20,24,26,.13)}
+.elev div.e3{box-shadow:0 8px 20px rgba(20,24,26,.18)}
+.dens{display:flex;gap:9px}
+.dens .lst{max-width:110px}
+.dens .lst.cz div{padding:4px 8px;font-size:11px}

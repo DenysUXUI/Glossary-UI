@@ -1,0 +1,156 @@
+/* Екрани «Ćwicz»: старт, вибір категорій, сесія, розрізнення, кінець сесії */
+
+/* старт: заголовок · вибір категорій · три режими */
+.l-start,.l-picker,.l-sess,.l-prog{max-width:var(--col);margin:0 auto}
+.l-filter{padding:var(--sp-3) var(--sp-4)}
+.l-filter .l-row-txt b{font-size:var(--fs-body)}
+.l-filter small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.l-modes{display:grid;gap:var(--sp-3)}
+
+/* вибір категорій */
+.l-pickhead{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);margin:0 0 var(--sp-4)}
+.l-pickhead .l-btn{margin-right:calc(-1 * var(--sp-3))}
+.l-catlist{overflow:hidden}
+.l-catitem{
+  display:flex;align-items:center;gap:var(--sp-3);width:100%;min-height:56px;padding:var(--sp-3) var(--sp-4);
+  text-align:left;font:inherit;color:var(--text);cursor:pointer;
+  background:none;border:0;border-bottom:1px solid var(--divider);
+  -webkit-tap-highlight-color:transparent;transition:background-color var(--dur-fast) var(--ease);
+}
+.l-catitem:last-child{border-bottom:0}
+.l-catitem.l-all{background:var(--surface-sunken)}
+.l-catitem .l-row-txt b{font-weight:500;font-size:var(--fs-body)}
+.l-cnum{flex:0 0 22px;font:500 var(--fs-caption) var(--mono);color:var(--code)}
+.l-pct{flex:0 0 auto;font-size:var(--fs-small);color:var(--text-2);font-variant-numeric:tabular-nums}
+.l-catbox{
+  flex:0 0 auto;width:22px;height:22px;display:grid;place-items:center;color:transparent;
+  border:1.5px solid var(--border-strong);border-radius:calc(var(--r-sm) - 2px);
+  transition:background-color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease);
+}
+.l-catbox .l-i{width:14px;height:14px;stroke-width:2.6}
+.l-catitem.on .l-catbox{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+@media (hover:hover) and (pointer:fine){ .l-catitem:hover{background:var(--surface-sunken)} }
+.l-catitem:active{background:var(--surface-sunken)}
+
+/* сесія: ✕ · прогрес · лічильник, далі картка */
+.l-sessbar{display:flex;align-items:center;gap:var(--sp-2);margin:calc(-1 * var(--sp-3)) 0 var(--sp-2)}
+.l-quit{
+  flex:0 0 auto;width:44px;height:44px;margin-left:calc(-1 * var(--sp-3));   /* 44×44 за Apple HIG */
+  display:grid;place-items:center;color:var(--text-2);
+  background:none;border:0;border-radius:var(--r-full);cursor:pointer;
+}
+.l-sesscount{min-width:36px;text-align:right;font:500 var(--fs-small)/1 var(--sans);color:var(--text-2);font-variant-numeric:tabular-nums}
+.l-qcard{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-2);overflow:hidden}
+.l-qhead{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2);padding:var(--sp-3) var(--sp-4) 0}
+.l-qmeta{font-size:var(--fs-caption);color:var(--text-2)}
+.l-stage{
+  display:flex;align-items:center;justify-content:center;min-height:150px;
+  margin:var(--sp-3) var(--sp-3) 0;padding:var(--sp-6) var(--sp-4);border-radius:var(--r-md);
+  background-color:var(--surface-sunken);
+  background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:12px 12px;
+}
+.l-swipe{will-change:transform}
+.l-prompt{padding:var(--sp-4) var(--sp-5) 0}
+.l-big{font:600 var(--fs-display)/var(--lh-tight) var(--sans);letter-spacing:-.01em}
+.l-prompt .l-big:focus,.l-reveal:focus{outline:none}     /* фокус тут — точка читання, не дія */
+.l-hint{padding:var(--sp-2) var(--sp-5) 0;font-size:var(--fs-small);line-height:var(--lh-ui);color:var(--text-2)}
+.l-hint b{color:var(--text)}
+.l-hint--end:last-child{padding-bottom:var(--sp-5)}
+
+@media (hover:hover) and (pointer:fine){ .l-quit:hover{background:var(--surface-muted)} }
+.l-quit:active{background:var(--surface-muted)}
+
+/* два способи відповіді */
+.l-ways{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2);padding:var(--sp-4) var(--sp-5) var(--sp-5)}
+
+/* розкриття — та сама картка, що в каталозі */
+.l-reveal{margin:var(--sp-4) var(--sp-5) 0;padding-top:var(--sp-4);border-top:1px solid var(--divider)}
+.l-revhead{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-3);flex-wrap:wrap;margin-bottom:var(--sp-3)}
+.l-reveal .l-desc{font-size:var(--fs-lead)}
+
+/* клавіатурний ввід */
+.l-type{display:flex;gap:var(--sp-2);padding:var(--sp-4) var(--sp-5) 0}
+.l-type .l-field{flex:1;min-width:0;height:48px;font-weight:500}
+.l-check{flex:0 0 auto;width:48px;padding:0}
+.l-typemeta{
+  display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3);
+  padding:var(--sp-1) var(--sp-5) 0;font-size:var(--fs-small);color:var(--text-2);
+}
+.l-hintbtn{
+  min-height:32px;padding:0;background:none;border:0;cursor:pointer;
+  font:600 var(--fs-small)/1.2 var(--sans);color:var(--accent);
+  text-decoration:underline;text-underline-offset:3px;
+}
+.l-hintbtn[disabled]{color:var(--text-2);text-decoration:none;cursor:default}
+
+/* дві дії внизу картки — вони ж індикатор свайпу: ліворуч готово, праворуч ще працюємо */
+.l-act{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2);padding:var(--sp-5)}
+.l-act .l-btn{padding:0 var(--sp-3)}
+.l-act-l.arm{background:var(--accent-hover);box-shadow:0 0 0 3px var(--accent-soft)}
+.l-act-r.arm{background:var(--danger);border-color:var(--danger);color:var(--on-accent)}
+.l-next{padding:var(--sp-4) var(--sp-5) var(--sp-5)}
+
+@media (hover:hover) and (pointer:fine){ .l-act-r:not([disabled]):hover{background:var(--danger);border-color:var(--danger);color:var(--on-accent)} }
+.l-act-r:not([disabled]):active{background:var(--danger);border-color:var(--danger);color:var(--on-accent)}
+
+/* розрізнення: варіанти стовпцем. Після відповіді під кожним демо з'являється
+   підпис — назва, PL і перше речення пояснення, тож текст стоїть біля свого
+   демо і нумерація не потрібна. Демо в повну ширину — масштаб .75 замість .62 */
+.l-opts{display:grid;gap:var(--sp-2);padding:var(--sp-3) var(--sp-5) 0}
+.l-optdemo{
+  position:relative;overflow:hidden;cursor:pointer;
+  background:var(--surface);border:1px solid var(--divider);border-radius:var(--r-md);
+  transition:border-color var(--dur-fast) var(--ease);
+}
+.l-optview{position:relative;height:120px;overflow:hidden;background:var(--surface-sunken);transition:background-color var(--dur-fast) var(--ease)}
+/* центр через translate: відсотковий margin-top рахується від ширини й зсував демо вгору */
+.l-optview .inner{
+  position:absolute;left:50%;top:50%;width:133.34%;height:133.34%;
+  transform:translate(-50%,-50%) scale(.75);
+  display:flex;align-items:center;justify-content:center;pointer-events:none;
+}
+/* прозора кнопка поверх демо: демо з власними <button> не можна вкладати в <button> */
+.l-optpick{position:absolute;inset:0;width:100%;height:100%;
+  background:none;border:0;padding:0;margin:0;cursor:pointer;border-radius:var(--r-md)}
+.l-optpick:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.l-answered .l-optdemo{cursor:default}
+/* рамка стану — псевдоелементом поверх дітей: тінь самого блока ховається під їхнім тлом */
+.l-optdemo.ok,.l-optdemo.no{border-color:transparent}
+.l-optdemo.ok::after,.l-optdemo.no::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 0 0 2px var(--accent);
+}
+.l-optdemo.no::after{box-shadow:inset 0 0 0 2px var(--danger)}
+.l-optcap{padding:var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4);border-top:1px solid var(--divider)}
+.l-opthead{display:flex;align-items:flex-start;gap:var(--sp-2)}
+.l-optname{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--sp-2)}
+.l-optname b{font:600 var(--fs-body)/var(--lh-ui) var(--sans);color:var(--text)}
+.l-optname .l-plin{font:600 var(--fs-small)/var(--lh-ui) var(--sans);color:var(--accent)}
+.l-optdesc{margin:var(--sp-1) 0 0;font-size:var(--fs-small);line-height:var(--lh-read);color:var(--text-2)}
+
+@media (hover:hover) and (pointer:fine){ .l-opts:not(.l-answered) .l-optdemo:hover{border-color:var(--border-strong)} }
+.l-opts:not(.l-answered) .l-optdemo:active .l-optview{background:var(--accent-soft)}
+
+/* рядок над варіантами: до відповіді — підказка, після — вердикт і мова пояснень */
+.l-pairbar{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-3);
+  min-height:32px;padding:var(--sp-2) var(--sp-5) 0;
+}
+.l-pairbar .l-hint{padding:0}
+.l-verdict{font:600 var(--fs-body)/var(--lh-ui) var(--sans)}
+.l-verdict.ok{color:var(--success-text)}
+.l-verdict.no{color:var(--danger-text)}
+
+/* кінець сесії */
+.l-done{
+  max-width:var(--col);margin:0 auto;padding:var(--sp-8) var(--sp-5) var(--sp-5);text-align:center;
+  background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-1);
+}
+.l-done-ico{
+  width:56px;height:56px;margin:0 auto var(--sp-3);display:grid;place-items:center;
+  color:var(--accent);background:var(--accent-soft);border-radius:var(--r-full);
+}
+.l-done-ico .l-i{width:28px;height:28px;stroke-width:2.2}
+.l-done p{margin:var(--sp-1) 0 var(--sp-5);color:var(--text-2)}
+.l-done .l-btn+.l-btn{margin-top:var(--sp-2)}

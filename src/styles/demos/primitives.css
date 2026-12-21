@@ -1,0 +1,8 @@
+/* Демо · спільні примітиви: текст, іконка, рядок, стовпець, підпис. */
+.d{font-family:var(--sans);font-size:13px;color:var(--ink)}
+.ic{width:15px;height:15px;display:inline-block;vertical-align:-2.5px;flex:0 0 auto}
+.b .ic,.rail .ic,.bnav .ic{pointer-events:none}
+.rail .ic,.bnav .ic{width:16px;height:16px;display:block;margin:0 auto 2px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.col{display:flex;flex-direction:column;gap:8px;width:100%;max-width:270px}
+.cap{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}

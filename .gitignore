@@ -1,2 +1,8 @@
-screens/
+# Знімки з npm run screens. Скісна риска на початку обов'язкова: без неї git пропускає й src/screens/
+/screens/
 node_modules/
+.DS_Store
+
+# Особисті налаштування Claude Code — не для репозиторію
+CLAUDE.local.md
+.claude/settings.local.json
