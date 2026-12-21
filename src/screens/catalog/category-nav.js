@@ -3,6 +3,7 @@
    ПІД пігулками, а миттєвий стрибок давав мерехтіння перемальовки на iOS Safari.
    Тому висота шапки міряється в CSS-змінну --mh, а перехід — це плавний scrollTo. */
 import { CATS, DATA, ORDER } from "../../data/index.js";
+import { chipHTML } from "../../ui/components.js";
 import { noMotion } from "../../ui/motion.js";
 
 const nav = document.getElementById("cats");
@@ -62,7 +63,7 @@ function spy(){
 }
 
 export function initCategoryNav(){
-  nav.innerHTML = ORDER.map(k=>`<a class="l-chip" href="#s-${k}" data-k="${k}" data-sec="s-${k}">${CATS[k][1]} <span>${DATA.filter(e => e.c === k).length}</span></a>`).join("");
+  nav.innerHTML = ORDER.map(k => chipHTML({key:k, title:CATS[k][1], count:DATA.filter(e => e.c === k).length})).join("");
   nav.addEventListener("click", ev => {
     const a = ev.target.closest(".l-chip"); if(!a) return;
     ev.preventDefault();

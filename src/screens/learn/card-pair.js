@@ -2,9 +2,7 @@
 import { BY_ID } from "../../data/index.js";
 import { shuffle } from "../../engine/queues.js";
 import { session } from "../../engine/session.js";
-import { esc } from "../../lib/text.js";
-import { nextHTML, optionCaptionHTML } from "../../ui/components.js";
-import { uniq } from "../../ui/demo.js";
+import { nextHTML, optionCaptionHTML, optionHTML, promptHTML, tagHTML } from "../../ui/components.js";
 import { langHTML } from "../../ui/language.js";
 import { go } from "../nav.js";
 import { focusTo, mountCard, view } from "./view.js";
@@ -14,10 +12,9 @@ export function renderPairCard(){
   const e = set[Math.random()*set.length|0];
   const opts = shuffle(set.slice());
   mountCard({label:"Co jest co?", meta:"bez wpływu na postęp", done:session.i, body:`
-    <div class="l-prompt"><div class="l-big" lang="en">${esc(e.en)}</div>
-      <div class="l-alt" lang="pl">${esc(e.pl)}</div></div>
+    ${promptHTML(e.en, e.pl, "pl")}
     <div class="l-pairbar"><p class="l-hint" id="fbk" role="status">Który to? Te pojęcia najłatwiej pomylić.</p></div>
-    <div class="l-opts">${opts.map((o,i)=>`<div class="l-optdemo" data-id="${o.id}"><div class="l-optview"><div class="l-optinner" inert>${uniq(o.d, "-o" + i)}</div></div><button type="button" class="l-optpick" aria-label="Wariant ${i+1}"></button></div>`).join("")}</div>
+    <div class="l-opts">${opts.map(optionHTML).join("")}</div>
     <div class="l-next" id="nxbox"></div>`});
   const nodes = [].slice.call(view.querySelectorAll(".l-optdemo"));
   nodes.forEach(n => n.querySelector(".l-optpick").onclick = () => {
@@ -30,8 +27,8 @@ export function renderPairCard(){
       /* кнопка вибору більше не потрібна: без неї читач екрана дійде до підпису */
       x.querySelector(".l-optpick").remove();
       x.insertAdjacentHTML("beforeend", optionCaptionHTML(opts[i],
-        right ? `<span class="l-tag l-tag--accent">✓ Poprawny</span>`
-        : x === n ? `<span class="l-tag l-tag--danger">✗ Twój wybór</span>` : ""));
+        right ? tagHTML("✓ Poprawny", "accent")
+        : x === n ? tagHTML("✗ Twój wybór", "danger") : ""));
     });
     const fbk = document.getElementById("fbk");
     fbk.className = "l-verdict " + (ok ? "ok" : "no");

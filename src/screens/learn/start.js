@@ -5,7 +5,7 @@ import { dueList, newList, nextDue, pairSets } from "../../engine/queues.js";
 import { inSel, selection, selKeys } from "../../engine/selection.js";
 import { NEW_LEN, PAIR_LEN, REV_LEN, startNew, startPair, startRev } from "../../engine/session.js";
 import { plural } from "../../lib/text.js";
-import { rowHTML, rowNumHTML } from "../../ui/components.js";
+import { pageHeadHTML, rowHTML, rowNumHTML } from "../../ui/components.js";
 import { ICON } from "../../ui/icons.js";
 import { go } from "../nav.js";
 import { view } from "./view.js";
@@ -22,11 +22,8 @@ export function renderStart(){
     : "Nic nie czeka na powtórkę";
   view.innerHTML = `
    <div class="l-start">
-     <header class="l-pagehead">
-       <p class="l-eyebrow">Katalog UI</p>
-       <h1 class="l-title">Co dziś ćwiczymy?</h1>
-       <p class="l-sub">${pool.length} ${plural(pool.length,"pojęcie","pojęcia","pojęć")} · ${learned} już znasz</p>
-     </header>
+     ${pageHeadHTML({eyebrow:"Katalog UI", title:"Co dziś ćwiczymy?",
+       sub:`${pool.length} ${plural(pool.length,"pojęcie","pojęcia","pojęć")} · ${learned} już znasz`})}
      ${rowHTML({id:"pick", cls:"l-filter", icon:ICON.filter, iconCls:"l-ico--sm",
        title: selection ? "Wybrane kategorie: " + selection.size : "Wszystkie kategorie",
        note: selection ? names.join(" · ") : DATA.length + " " + plural(DATA.length,"pojęcie","pojęcia","pojęć") + " z " + ORDER.length + " kategorii",

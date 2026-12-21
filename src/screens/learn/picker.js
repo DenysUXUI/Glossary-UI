@@ -3,7 +3,7 @@ import { CATS, DATA, ORDER } from "../../data/index.js";
 import { boxOf } from "../../engine/progress.js";
 import { selection, toggleCategory } from "../../engine/selection.js";
 import { plural } from "../../lib/text.js";
-import { catItemHTML } from "../../ui/components.js";
+import { buttonHTML, catItemHTML } from "../../ui/components.js";
 import { go } from "../nav.js";
 import { view } from "./view.js";
 
@@ -18,7 +18,7 @@ function categoryRow(k, i){
 export function renderPicker(){
   view.innerHTML = `
     <div class="l-picker">
-      <div class="l-pickhead"><h1 class="l-h2">Wybór kategorii</h1><button class="l-btn l-btn--ghost" id="pk-done">Gotowe</button></div>
+      <div class="l-pickhead"><h1 class="l-h2">Wybór kategorii</h1>${buttonHTML({id:"pk-done", kind:"ghost", label:"Gotowe"})}</div>
       <div class="l-card l-catlist">
         ${catItemHTML({key:"*", cls:"l-all", mark:"∗", title:"Wszystkie",
           note:`${DATA.length} ${plural(DATA.length,"pojęcie","pojęcia","pojęć")}`, on:!selection})}

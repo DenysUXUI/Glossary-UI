@@ -3,8 +3,7 @@ import { checkTyped, hintedTooMuch, TRIES } from "../../engine/answers.js";
 import { recordOf } from "../../engine/progress.js";
 import { finishCard, session } from "../../engine/session.js";
 import { norm } from "../../lib/text.js";
-import { actionsHTML, nextHTML, promptHTML, revealHTML } from "../../ui/components.js";
-import { uniq } from "../../ui/demo.js";
+import { actionsHTML, buttonHTML, nextHTML, promptHTML, revealHTML, stageHTML, typeFormHTML } from "../../ui/components.js";
 import { ICON } from "../../ui/icons.js";
 import { go } from "../nav.js";
 import { armSwipe } from "./swipe.js";
@@ -17,12 +16,12 @@ export function renderLearnCard(e){
   const box = recordOf(e.id).b;
   const isRev = session.mode === "rev";
   mountCard({label: isRev ? "Powtórka" : "Nowe pojęcie", meta: isRev ? (box + ". powtórka") : ("poziom " + box + "/5"), done:session.done, body:`
-    <div class="l-stage" inert>${uniq(e.d, "-q")}</div>
-    ${promptHTML(e)}
+    ${stageHTML(e)}
+    ${promptHTML(e.en, e.alt)}
     <div class="l-hint">Powiedz po polsku — potem sprawdź się.</div>
     <div class="l-ways" id="ways">
-      <button class="l-btn l-btn--secondary" id="w-eye">${ICON.eye}<span>Pokaż</span></button>
-      <button class="l-btn l-btn--secondary" id="w-kbd">${ICON.kbd}<span>Napisz</span></button>
+      ${buttonHTML({id:"w-eye", icon:ICON.eye, label:"Pokaż"})}
+      ${buttonHTML({id:"w-kbd", icon:ICON.kbd, label:"Napisz"})}
     </div>`});
   byId("w-eye").onclick = () => reveal(e, null);
   byId("w-kbd").onclick = () => typeMode(e);
@@ -51,17 +50,7 @@ function reveal(e, forced){
 /* Написати відповідь: три спроби, підказка по літері */
 function typeMode(e){
   let left = TRIES, hinted = 0, shake = 0;
-  byId("ways").outerHTML = `
-    <div class="l-type">
-      <input id="ans" class="l-field" type="text" inputmode="text" autocomplete="off" autocapitalize="off"
-             autocorrect="off" spellcheck="false" placeholder="Wpisz polski termin…" aria-label="Polski termin">
-      <button class="l-btn l-btn--primary l-check" id="chk" aria-label="Sprawdź">${ICON.check}</button>
-    </div>
-    <div class="l-typemeta">
-      <button class="l-hintbtn" id="hint">Podpowiedz literę</button>
-      <span id="tries" role="status">Pozostało prób: ${left}</span>
-    </div>
-    <div class="l-hint l-hint--end">Ogonki nieobowiązkowe — <b>swiatlo</b> zaliczy się tak samo.</div>`;
+  byId("ways").outerHTML = typeFormHTML(left);
   const inp = byId("ans"), check = byId("chk"), hint = byId("hint"), tries = byId("tries");
   inp.focus();
 
