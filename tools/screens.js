@@ -46,7 +46,8 @@ const SCENES = {
   "13-katalog-pusty": async t => { await t.click('[data-v="cat"]'); await t.fill("#q", "zzzz"); await t.wait(200); },
   "14-postep-pusty": async t => { await t.click('[data-v="prog"]'); },
   "15-postep": async t => { await t.reopen({"katalog-ui-v1": JSON.stringify(PROGRESS)}); await t.click('[data-v="prog"]'); },
-  "16-brak-zapisu": async t => { await t.reopen({}, true); await t.click("#m-new"); await t.click("#actR"); await t.wait(700); }
+  "16-brak-zapisu": async t => { await t.reopen({}, true); await t.click("#m-new"); await t.click("#actR"); await t.wait(700); },
+  "17-design-system": async t => { await t.open("/design-system/", "body[data-ready]"); }
 };
 
 /* Проходить усі сцени на одній версії. Повертає знімки й список проблем */
@@ -71,7 +72,8 @@ async function shoot(browser, base){
         await page.clock.install({time:NOW});
         await page.goto(base + "/index.html"); await page.waitForSelector(".l-start"); await page.clock.pauseAt(NOW + 1000);
       };
-      const t = {reopen, click: s => page.locator(s).first().click({timeout:5000}), fill: (s, v) => page.fill(s, v), wait: ms => page.clock.runFor(ms)};
+      const open = async (path, ready) => { await page.goto(base + path); await page.waitForSelector(ready, {timeout:8000}); };
+      const t = {reopen, open, click: s => page.locator(s).first().click({timeout:5000}), fill: (s, v) => page.fill(s, v), wait: ms => page.clock.runFor(ms)};
       try {
         await reopen(); await scene(t); await page.evaluate(() => document.fonts.ready);
         shots[name] = await page.screenshot({animations:"disabled", caret:"hide"});

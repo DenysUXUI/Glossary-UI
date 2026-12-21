@@ -9,6 +9,8 @@
 :is(.l-btn,.l-row,.l-chip,.l-pl,.l-lang button,.l-tabbar button,.l-catitem,.l-hintbtn,.l-quit):focus-visible{
   outline:2px solid var(--accent);outline-offset:2px;
 }
+/* ці двоє торкаються краю, який обрізав би рамку: вона стоїть усередині */
+:is(.l-tabbar button,.l-catitem):focus-visible{outline-offset:-2px;border-radius:var(--r-sm)}
 
 /* іконка: обвідка 1.8, колір від тексту */
 .l-i{
@@ -143,7 +145,7 @@ body.l-swap :is(.l-txt,.l-optdesc){animation:l-fade var(--dur) var(--ease)}
 /* позначка «цією мовою ще нема, показано UA» */
 .l-soon{
   display:inline-block;margin-left:6px;padding:0 6px;vertical-align:1px;
-  font:500 var(--fs-micro)/18px var(--sans);color:var(--text-2);
+  font:500 var(--fs-micro)/18px var(--sans);color:var(--text-2);   /* виняток: висота самої мітки */
   background:var(--surface-muted);border-radius:var(--r-full);
 }
 

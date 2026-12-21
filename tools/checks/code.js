@@ -1,4 +1,4 @@
-// Модулі src/: імпорти існують, шари не порушено, кілець немає, файли не розростаються
+// Модулі src/: імпорти існують і не забуті, шари не порушено, кілець немає, файли не розростаються
 import { execFileSync } from "node:child_process";
 import { existsSync, globSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
@@ -9,6 +9,7 @@ const MAX_LINES = 300;                     // довший файл — знак
 const LAYERS = ["lib", "data", "engine", "ui", "screens"];   // кожен шар бачить лише себе й тих, хто ліворуч
 const rel = p => relative(ROOT, p).split("\\").join("/");
 const layerOf = f => LAYERS.indexOf(f.split("/")[1]);        // src/engine/… → 2; src/main.js → -1
+const noComments = src => src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[\s;{}(,])\/\/.*$/gm, "$1");
 
 /* що модуль віддає назовні */
 function exportsOf(src){
@@ -27,16 +28,27 @@ function importsOf(src){
     const braces = what.match(/\{([^}]*)\}/);
     if(braces) braces[1].split(",").map(x => x.trim().split(/\s+as\s+/)[0]).filter(Boolean).forEach(n => names.push(n));
     if(/^[\w$]+/.test(what.replace(/\{[^}]*\}/, "").trim())) names.push("default");
-    out.push({from: m[2], names});
+    const whole = what.match(/^[\w$]+/)?.[0] || what.match(/\*\s+as\s+([\w$]+)/)?.[1];    // import x from … · import * as x from …
+    out.push({from: m[2], names, whole});
   }
   return out;
+}
+
+/* Чуже ім'я використано, а імпорту немає. Браузер покаже це лише тоді, коли відкриєш саме той екран */
+function forgotten(src, names){
+  const code = noComments(src).replace(/^(?:import|export)\s[^;]*?from[^;]*;/gm, "");
+  const local = new Set([         // оголошене тут: змінні, функції, параметри
+    /(?:const|let|function\*?|class)\s+([\w$]+)/g, /(?:const|let)\s*[{[]([^=;]*?)[}\]]\s*=/g, /,\s*([\w$]+)\s*=(?![=>])/g,
+    /([\w$]+)\s*=>/g, /\(([^()]*)\)\s*=>/g, /(?:function\s*[\w$]*|^\s*(?!if\b|for\b|while\b|switch\b)[\w$]+)\s*\(([^()]*)\)\s*\{/gm
+  ].flatMap(re => [...code.matchAll(re)].flatMap(m => m[1].match(/[\w$]+/g) || [])));
+  return names.filter(n => !local.has(n) && new RegExp(`(?<![\\w.$"'\`#/-]|\\w: )${n}(?=\\s*(?:[(.[,;)}\\]]|[!=]==))`).test(code));
 }
 
 export function run({fix} = {}){
   const errors = [], warns = [];
   const files = globSync("{src,design-system}/**/*.js", {cwd: ROOT}).map(f => f.split("\\").join("/")).sort();
   const sources = new Map(files.map(f => [f, readFileSync(join(ROOT, f), "utf8")]));
-  const graph = new Map();
+  const graph = new Map(), exported = new Set([...sources].filter(([f]) => !f.startsWith("src/data/entries/")).flatMap(([, src]) => [...exportsOf(src)]));
 
   for(const [f, src] of sources){
     const lines = src.split("\n").length;
@@ -52,9 +64,14 @@ export function run({fix} = {}){
       names.filter(n => !has.has(n)).forEach(n => errors.push(`${f}: ${target} не експортує ${n}`));
       if(f.startsWith("src/") && layerOf(f) >= 0 && layerOf(target) > layerOf(f))
         errors.push(`${f}: шар ${LAYERS[layerOf(f)]} не може імпортувати ${LAYERS[layerOf(target)]} (${target}). Напрямок: ${LAYERS.join(" ← ")}`);
+      if(f.startsWith("src/ui/") && target.startsWith("src/engine/")) errors.push(`${f}: компонент не читає engine (${target}). Дані він отримує аргументом: тоді його видно в галереї в будь-якому стані`);
       if(f.startsWith("src/") && target.startsWith("design-system/")) errors.push(`${f}: застосунок не залежить від галереї (${target})`);
     }
-    if(/^src\/(lib|data|engine)\//.test(f) && /\b(document|window)\b/.test(src.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "").replace(/`[\s\S]*?`|"[^"\n]*"/g, "")))
+    if(!f.startsWith("src/data/entries/")){          // у записах лише тексти й демо
+      const known = new Set([...exportsOf(src), ...importsOf(src).flatMap(i => [...i.names, i.whole])]);
+      forgotten(src, [...exported].filter(n => !known.has(n))).forEach(n => errors.push(`${f}: ${n} використано без імпорту`));
+    }
+    if(/^src\/(lib|data|engine)\//.test(f) && /\b(document|window)\b/.test(noComments(src).replace(/`[\s\S]*?`|"[^"\n]*"/g, "")))
       errors.push(`${f}: шар ${f.split("/")[1]} не торкається сторінки (document, window) — інакше його не перевірити без браузера`);
   }
 

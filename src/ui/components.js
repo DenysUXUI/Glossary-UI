@@ -110,12 +110,14 @@ export const revealHTML = e =>
     <div class="l-txt">${txtHTML(e)}</div>
   </div>`;
 
-/* Варіант у «Co jest co?» · .l-optdemo: демо й прозора кнопка поверх нього */
-export const optionHTML = (e, i) =>
-  `<div class="l-optdemo" data-id="${e.id}"><div class="l-optview"><div class="l-optinner" inert>${uniq(e.d, "-o" + i)}</div></div><button type="button" class="l-optpick" aria-label="Wariant ${i + 1}"></button></div>`;
-
-/* Підпис варіанта після відповіді · .l-optcap — назва, PL і стан під своїм демо */
-export const optionCaptionHTML = (e, tag) =>
+/* Варіант у «Co jest co?» · .l-optdemo.
+   До відповіді — демо й прозора кнопка поверх нього (у демо є власні <button>, вкладати їх у <button> не можна).
+   answered {state: ok · no · "", tag} — замість кнопки підпис: назва, PL, стан і перше речення під своїм демо */
+export const optionHTML = (e, i, answered) =>
+  `<div class="${cx("l-optdemo", answered && answered.state)}" data-id="${e.id}">
+    <div class="l-optview"><div class="l-optinner" inert>${uniq(e.d, "-o" + i)}</div></div>
+    ${answered ? optionCaptionHTML(e, answered.tag) : `<button type="button" class="l-optpick" aria-label="Wariant ${i + 1}"></button>`}</div>`;
+const optionCaptionHTML = (e, tag) =>
   `<div class="l-optcap">
     <div class="l-opthead"><span class="l-optname"><b lang="en">${esc(e.en)}</b><span class="l-plin" lang="pl">${esc(e.pl)}</span></span>${tag}</div>
     ${shortHTML(e)}</div>`;

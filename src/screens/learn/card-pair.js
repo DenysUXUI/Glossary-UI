@@ -2,7 +2,8 @@
 import { BY_ID } from "../../data/index.js";
 import { shuffle } from "../../engine/queues.js";
 import { session } from "../../engine/session.js";
-import { nextHTML, optionCaptionHTML, optionHTML, promptHTML, tagHTML } from "../../ui/components.js";
+import { nextHTML, optionHTML, promptHTML, tagHTML } from "../../ui/components.js";
+import { fixDemos } from "../../ui/demo.js";
 import { langHTML } from "../../ui/language.js";
 import { go } from "../nav.js";
 import { focusTo, mountCard, view } from "./view.js";
@@ -14,22 +15,20 @@ export function renderPairCard(){
   mountCard({label:"Co jest co?", meta:"bez wpływu na postęp", done:session.i, body:`
     ${promptHTML(e.en, e.pl, "pl")}
     <div class="l-pairbar"><p class="l-hint" id="fbk" role="status">Który to? Te pojęcia najłatwiej pomylić.</p></div>
-    <div class="l-opts">${opts.map(optionHTML).join("")}</div>
+    <div class="l-opts">${opts.map((o, i) => optionHTML(o, i)).join("")}</div>
     <div class="l-next" id="nxbox"></div>`});
   const nodes = [].slice.call(view.querySelectorAll(".l-optdemo"));
   nodes.forEach(n => n.querySelector(".l-optpick").onclick = () => {
     const ok = n.dataset.id === e.id;
     ok ? session.right++ : session.wrong++;
     view.querySelector(".l-opts").classList.add("l-answered");
+    /* кнопка вибору зникає разом із відповіддю: без неї читач екрана дійде до підпису */
     nodes.forEach((x, i) => {
-      const right = x.dataset.id === e.id;
-      if(right) x.classList.add("ok"); else if(x === n) x.classList.add("no");
-      /* кнопка вибору більше не потрібна: без неї читач екрана дійде до підпису */
-      x.querySelector(".l-optpick").remove();
-      x.insertAdjacentHTML("beforeend", optionCaptionHTML(opts[i],
-        right ? tagHTML("✓ Poprawny", "accent")
-        : x === n ? tagHTML("✗ Twój wybór", "danger") : ""));
+      x.outerHTML = optionHTML(opts[i], i,
+        x.dataset.id === e.id ? {state:"ok", tag:tagHTML("✓ Poprawny", "accent")}
+        : x === n ? {state:"no", tag:tagHTML("✗ Twój wybór", "danger")} : {state:"", tag:""});
     });
+    fixDemos(view);
     const fbk = document.getElementById("fbk");
     fbk.className = "l-verdict " + (ok ? "ok" : "no");
     fbk.textContent = ok ? "✓ Tak, dobrze" : "✗ Nie tym razem";
