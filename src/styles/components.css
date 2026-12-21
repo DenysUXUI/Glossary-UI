@@ -201,10 +201,10 @@ body.l-swap :is(.l-txt,.l-optdesc){animation:l-fade var(--dur) var(--ease)}
 }
 .l-toast.on{opacity:1;transform:translate(-50%,0)}
 
-/* попередження про сховище */
-.l-storewarn{
+/* банер: проблема, про яку треба знати до кінця візиту */
+.l-banner{
   max-width:var(--col);margin:0 auto var(--sp-4);padding:var(--sp-3) var(--sp-4);
   font-size:var(--fs-small);line-height:var(--lh-read);
   color:var(--warn);background:var(--warn-soft);border:1px solid var(--warn-border);border-radius:var(--r-md);
 }
-.l-storewarn b{display:block;color:var(--warn-strong)}
+.l-banner b{display:block;color:var(--warn-strong)}

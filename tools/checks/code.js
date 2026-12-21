@@ -1,6 +1,6 @@
 // Модулі src/: імпорти існують, шари не порушено, кілець немає, файли не розростаються
 import { execFileSync } from "node:child_process";
-import { existsSync, globSync, readFileSync } from "node:fs";
+import { existsSync, globSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 
 export const title = "Код";
@@ -32,7 +32,7 @@ function importsOf(src){
   return out;
 }
 
-export function run(){
+export function run({fix} = {}){
   const errors = [], warns = [];
   const files = globSync("{src,design-system}/**/*.js", {cwd: ROOT}).map(f => f.split("\\").join("/")).sort();
   const sources = new Map(files.map(f => [f, readFileSync(join(ROOT, f), "utf8")]));
@@ -73,6 +73,18 @@ export function run(){
     state.set(f, 1); graph.get(f).forEach(t => walk(t, path.concat(f))); state.set(f, 2);
   };
   files.forEach(f => walk(f, []));
+
+  /* index.html просить усі модулі одразу: без списку браузер відкриває їх сходинками, на 4G це +0,5 с до старту */
+  const order = []; const visit = f => { if(order.includes(f)) return; graph.get(f).forEach(visit); if(!order.includes(f)) order.push(f); };
+  visit("src/main.js");
+  const page = readFileSync(join(ROOT, "index.html"), "utf8");
+  const block = order.map(f => `<link rel="modulepreload" href="${f}">\n`).join("");
+  const want = page.replace(/(<!-- модулі:[^\n]*-->\n)[\s\S]*?(<!-- \/модулі -->)/, (_, a, b) => a + block + b);
+  if(!page.includes("<!-- /модулі -->")) errors.push("index.html: зникли мітки списку модулів");
+  else if(want !== page){
+    if(fix) writeFileSync(join(ROOT, "index.html"), want);
+    else errors.push("index.html: список модулів застарів. Виправить: npm run check -- code --fix");
+  }
 
   /* модуль, до якого не дійти з точок входу, — мертвий код */
   const live = new Set(); const mark = f => { if(live.has(f) || !graph.has(f)) return; live.add(f); graph.get(f).forEach(mark); };

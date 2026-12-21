@@ -16,7 +16,53 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="src/styles/main.css">
-<script type="module" src="src/main.js"></script>
+<!-- модулі: браузер просить їх усі одразу, а не сходинками. Список пише npm run check -- code --fix -->
+<link rel="modulepreload" href="src/lib/text.js">
+<link rel="modulepreload" href="src/data/entries/a-actions.js">
+<link rel="modulepreload" href="src/data/entries/b-inputs.js">
+<link rel="modulepreload" href="src/data/entries/c-selection.js">
+<link rel="modulepreload" href="src/data/entries/d-navigation.js">
+<link rel="modulepreload" href="src/data/entries/e-containers.js">
+<link rel="modulepreload" href="src/data/entries/f-overlays.js">
+<link rel="modulepreload" href="src/data/entries/g-feedback.js">
+<link rel="modulepreload" href="src/data/entries/h-content.js">
+<link rel="modulepreload" href="src/data/entries/i-ecommerce.js">
+<link rel="modulepreload" href="src/data/entries/j-states.js">
+<link rel="modulepreload" href="src/data/entries/k-spacing.js">
+<link rel="modulepreload" href="src/data/entries/l-typography.js">
+<link rel="modulepreload" href="src/data/categories.js">
+<link rel="modulepreload" href="src/data/pairs.js">
+<link rel="modulepreload" href="src/data/index.js">
+<link rel="modulepreload" href="src/engine/progress.js">
+<link rel="modulepreload" href="src/engine/selection.js">
+<link rel="modulepreload" href="src/ui/icons.js">
+<link rel="modulepreload" href="src/ui/language.js">
+<link rel="modulepreload" href="src/ui/term.js">
+<link rel="modulepreload" href="src/ui/components.js">
+<link rel="modulepreload" href="src/ui/demo.js">
+<link rel="modulepreload" href="src/ui/motion.js">
+<link rel="modulepreload" href="src/screens/catalog/category-nav.js">
+<link rel="modulepreload" href="src/screens/catalog/catalog.js">
+<link rel="modulepreload" href="src/screens/nav.js">
+<link rel="modulepreload" href="src/engine/queues.js">
+<link rel="modulepreload" href="src/engine/session.js">
+<link rel="modulepreload" href="src/engine/answers.js">
+<link rel="modulepreload" href="src/screens/learn/view.js">
+<link rel="modulepreload" href="src/screens/learn/swipe.js">
+<link rel="modulepreload" href="src/screens/learn/card-learn.js">
+<link rel="modulepreload" href="src/screens/learn/card-pair.js">
+<link rel="modulepreload" href="src/screens/learn/card-pick.js">
+<link rel="modulepreload" href="src/screens/learn/card.js">
+<link rel="modulepreload" href="src/screens/learn/done.js">
+<link rel="modulepreload" href="src/screens/learn/picker.js">
+<link rel="modulepreload" href="src/screens/learn/start.js">
+<link rel="modulepreload" href="src/screens/learn/index.js">
+<link rel="modulepreload" href="src/screens/progress.js">
+<link rel="modulepreload" href="src/screens/tabs.js">
+<link rel="modulepreload" href="src/ui/store-warning.js">
+<link rel="modulepreload" href="src/main.js">
+<!-- /модулі -->
+<script type="module" src="src/main.js" onerror="document.getElementById('loadfail').hidden=false"></script>
 </head>
 <body data-view="learn">
 
@@ -37,7 +83,11 @@
 </header>
 
 <main class="l-wrap">
-  <div id="storewarn" class="l-storewarn" role="alert" hidden>
+  <div id="loadfail" class="l-banner" role="alert" hidden>
+    <b>Aplikacja się nie wczytała.</b>
+    Odśwież stronę. Jeśli to nie pomoże, sprawdź połączenie z internetem.
+  </div>
+  <div id="storewarn" class="l-banner" role="alert" hidden>
     <b>Postęp nie zapisuje się w tej przeglądarce.</b>
     Zanim zamkniesz stronę, wyeksportuj go: Postęp → Eksportuj postęp (JSON).
   </div>

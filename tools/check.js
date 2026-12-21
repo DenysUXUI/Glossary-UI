@@ -1,5 +1,6 @@
 // Усі швидкі перевірки одним запуском: npm run check
 // Окрема: npm run check -- data   (data · code · tests)
+// Полагодити те, що лагодиться саме: npm run check -- --fix
 // Коли все гаразд — по рядку на перевірку. Попередження видно з прапорцем --warn або коли є помилки.
 import { spawnSync } from "node:child_process";
 import { resolve } from "node:path";
@@ -22,7 +23,7 @@ if(unknown.length){ console.error(`Немає перевірки «${unknown.joi
 
 let failed = 0, warned = 0;
 for(const name of names.length ? names : Object.keys(ALL)){
-  const {errors, warns, summary} = await ALL[name].run();
+  const {errors, warns, summary} = await ALL[name].run({fix: args.includes("--fix")});
   failed += errors.length; warned += warns.length;
   console.log(`${errors.length ? "❌" : "✅"} ${ALL[name].title}: ${summary}${warns.length ? ` · попереджень ${warns.length}` : ""}`);
   errors.forEach(e => console.log("   ❌ " + e));
