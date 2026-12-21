@@ -1,3 +1,5 @@
+> **Архів, серпень 2026.** Замінено: [docs/README.md](../README.md) — карта проєкту, [docs/decisions.md](../decisions.md) — рішення. Шляхи, числа й номери рядків нижче — на той момент.
+
 # Handoff — Katalog UI
 
 <handoff>
