@@ -20,15 +20,24 @@
 
 1. Репозиторій → Settings → Pages
 2. Build and deployment → Source → **GitHub Actions**
-3. Actions → «Сайт» → Run workflow → гілка `main`
+3. Actions → ліворуч «Сайт» → кнопка **Run workflow** → гілка `main` → зелена кнопка **Run workflow**
 
-Після цього на сайт потрапляє лише те, що пройшло перевірки, одним зібраним файлом. Старий режим повертається тим самим перемикачем: «Deploy from a branch», `main`, `/ (root)`.
+Після цього на сайт потрапляє лише те, що пройшло перевірки, одним зібраним файлом. Старий режим повертається там само: Source → «Deploy from a branch» → `main` і `/ (root)` → Save.
 
-⚠️ Перемикач уперше натискаємо тоді, коли в `main` уже є файл `.github/workflows/site.yml`. Документація GitHub не каже, що показує сайт між перемиканням і першим випуском, тому крок 3 робимо одразу.
+⚠️ Перемикач уперше натискаємо тоді, коли гілку з файлом `.github/workflows/site.yml` уже злито в `main`: до того кнопки «Run workflow» немає. Документація GitHub не каже, що показує сайт між перемиканням і першим випуском, тому крок 3 робимо одразу.
+
+Джерела: [джерело публікації Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), [ручний запуск](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow).
 
 ## Якщо після випуску щось зламалось
 
-Репозиторій → Pull requests → Closed → останній pull request → кнопка **Revert** → Merge. Сайт повернеться до попереднього стану за кілька хвилин. Прогрес людей лежить у їхніх браузерах, і повернення його не чіпає.
+1. Репозиторій → Pull requests → Closed → останній злитий pull request
+2. Унизу сторінки → **Revert** → GitHub створить новий pull request, який скасовує попередній
+3. Новий pull request → **Merge pull request**
+
+Сайт повернеться до попереднього стану за кілька хвилин. Прогрес людей лежить у їхніх браузерах, і повернення його не чіпає.
+Кнопки немає або GitHub пише про конфлікт → напиши Claude: «Поверни сайт до стану перед останнім випуском».
+
+Джерело: [скасування pull request](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/reverting-a-pull-request).
 
 ## Що робить GitHub
 

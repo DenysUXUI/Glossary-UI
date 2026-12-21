@@ -19,7 +19,7 @@
 
 - [ ] Злити гілку з новою структурою в `main`. Кроки: «Звичайний випуск» у [release.md](release.md)
 - [ ] Увімкнути випуск через перевірки: Settings → Pages → Source → GitHub Actions. Кроки в [release.md](release.md)
-- [ ] За бажання захистити `main`: Settings → Branches → Add rule → `main` → Require status checks → «Перевірки». Тоді GitHub не дасть злити зміну з червоними перевірками
+- [ ] За бажання захистити `main`: Settings → Branches → додати правило для `main` → **Require status checks to pass before merging** → знайти «Перевірки» → Create. Тоді GitHub не дасть злити зміну з червоними перевірками ([джерело](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule))
 
 ## Фаза 3. 43 нові поняття
 
@@ -87,6 +87,7 @@ export function accepted(e){
 
 Відповіді немає. Не обираємо мовчки: спершу питання власнику.
 
+- **Дві гілки з готовою роботою не злито.** `claude/blissful-hypatia-01mfwz` — віджет iPhone «Термін дня», `claude/epic-bohr-20ouqm` — сіра дизайн-система для вайрфреймів. Рекомендація: віджет злити сюди, бо він живе зі словника, і згодом брати його дані із `src/data/`, зараз там копія. Вайрфрейм-систему винести в окремий репозиторій: вона для інших проєктів. Обидві гілки після зміни структури конфліктують лише в `CLAUDE.md`; рядок про папку тепер належить у `docs/README.md`.
 - **Рух**, близько 12 понять (easing, duration, stagger): чи додавати категорію?
 - **Процес**, близько 16 понять (wireframe, handoff, component, instance): погано лягає у формат живих демо. Робити інакше чи не робити?
 - **«Już to znam» без перевірки** завищує число «już znasz». Рахувати такі поняття окремо до першого повторення?
