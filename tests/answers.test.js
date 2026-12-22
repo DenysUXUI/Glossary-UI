@@ -57,5 +57,7 @@ test("пошук знаходить за всіма трьома мовами, �
   assert.ok(find("swiatlo").includes("L-04"));
   assert.ok(find("przycisk").includes("A-01"));
   assert.deepEqual(find("A-01"), ["A-01"]);
+  assert.ok(find("<fieldset>").includes("B-14"));                // у записі це &lt;fieldset&gt;
+  assert.deepEqual(find("&lt;"), []);
   assert.deepEqual(find("zzzz"), []);
 });

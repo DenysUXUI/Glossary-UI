@@ -1,5 +1,5 @@
 /* Уміст глосарія: збирає записи категорій і готує пошук. Правила для записів — docs/content.md */
-import { norm, strip } from "../lib/text.js";
+import { norm, plain } from "../lib/text.js";
 import actions from "./entries/a-actions.js";
 import inputs from "./entries/b-inputs.js";
 import selection from "./entries/c-selection.js";
@@ -22,9 +22,8 @@ export const DATA = [].concat(
 
 DATA.forEach(e => {
   e.id = e.c+"-"+e.n;
-  const more = [].concat(Object.values(e.o||{}), Object.values(e.nt||{}), Object.values(e.ex||{}));
-  const raw = [e.en,e.alt,e.pl,strip(e.ua),strip(e.note)].concat(more.map(strip)).concat(e.id).join(" ");
-  e.hay = norm(raw.replace(/&nbsp;|&#160;/g," ").replace(/&amp;/g,"&"));   // «swiatlo» знаходить «światło»
+  const texts = [].concat(e.ua, e.note, Object.values(e.o||{}), Object.values(e.nt||{}), Object.values(e.ex||{}));
+  e.hay = norm([e.en, e.alt, e.pl].concat(texts.map(plain), e.id).join(" "));   // «swiatlo» знаходить «światło»
 });
 
 export const BY_ID = {};

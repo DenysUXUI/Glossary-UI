@@ -170,9 +170,9 @@ export default [
  </div>`},
 
 {c:"B",n:"14",en:"Fieldset",alt:"field group",pl:"grupa pól",
- ua:"Смислова група полів зі спільним заголовком. Для screen reader — <fieldset> + <legend>, інакше зв'язок між групою та полями втрачається.",
- o:{pl:"Znaczeniowa grupa pól ze wspólnym nagłówkiem. Dla czytnika ekranu — <fieldset> plus <legend>, inaczej związek między grupą a polami przepada.",
-    en:"A meaningful group of fields under a shared heading. For screen readers it's <fieldset> plus <legend>, otherwise the link between the group and the fields is lost."},
+ ua:"Смислова група полів зі спільним заголовком. Для screen reader — &lt;fieldset&gt; + &lt;legend&gt;, інакше зв'язок між групою та полями втрачається.",
+ o:{pl:"Znaczeniowa grupa pól ze wspólnym nagłówkiem. Dla czytnika ekranu — &lt;fieldset&gt; plus &lt;legend&gt;, inaczej związek między grupą a polami przepada.",
+    en:"A meaningful group of fields under a shared heading. For screen readers it's &lt;fieldset&gt; plus &lt;legend&gt;, otherwise the link between the group and the fields is lost."},
  ex:{ua:"Загорни адресу доставки у fieldset — інакше скрінрідер не бачить групи.",
      pl:"Zawiń adres dostawy w fieldset — inaczej czytnik ekranu nie widzi grupy.",
      en:"Wrap the delivery address in a fieldset — otherwise the screen reader can't see the group."},

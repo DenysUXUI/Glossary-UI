@@ -173,7 +173,7 @@ export default [
  </div>`},
 
 {c:"D",n:"13",en:"Toolbar",alt:"action bar",pl:"pasek narzędzi",
- ua:"Групa інструментів над контентом. Порядок = частота використання, не алфавіт.",
+ ua:"Група інструментів над контентом. Порядок = частота використання, не алфавіт.",
  o:{pl:"Grupa narzędzi nad treścią. Kolejność wynika z częstotliwości użycia, nie z alfabetu.",
     en:"A group of tools above the content. Order by how often things are used, not alphabetically."},
  ex:{ua:"Переставь інструменти за частотою використання, а не за абеткою.",

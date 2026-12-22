@@ -16,6 +16,9 @@ export const norm = s => String(s||"").toLowerCase().normalize("NFC")
 /* текст без HTML-тегів */
 export const strip = s => (s||"").replace(/<[^>]*>/g,"");
 
+/* HTML запису → те, що бачить людина: без тегів, звичайні символи замість &nbsp; &lt; &gt; &amp; */
+export const plain = s => strip(s).replace(/&nbsp;|&#160;/g," ").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");
+
 /* звичайний рядок → безпечний для вставки в HTML */
 export const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 
