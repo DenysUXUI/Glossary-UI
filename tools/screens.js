@@ -30,6 +30,9 @@ async function openBrowser(){
 }
 
 const NOW = new Date("2026-11-05T09:00:00").getTime(), DAY = 864e5;
+/* Годинник сторінки стартує з NOW і йде сам, поки вона вантажиться; далі ставимо його на паузу в точці START.
+   Запас у дві хвилини більший за всі ліміти очікування, тому повільна машина не «проскочить» цю точку */
+const START = NOW + 12e4;
 /* прогрес для екранів, яким потрібні дані: 12 карток до повторення, два слабкі місця */
 const PROGRESS = Object.fromEntries([
   ...["A-01","A-05","B-03","B-07","C-01","D-02","E-06","F-01","G-01","H-03","K-03","L-04"].map((id, i) => [id, {b:1 + i % 3, due:NOW - (i + 1)*DAY, l:i % 4, s:3}]),
@@ -77,10 +80,10 @@ async function shoot(browser, base){
           if(broken) Storage.prototype.setItem = () => { throw new Error("quota"); };
         }, {stored, broken});
         await page.clock.install({time:NOW});
-        await page.goto(base + "/index.html"); await page.waitForSelector(".l-start"); await page.clock.pauseAt(NOW + 1000);
+        await page.goto(base + "/index.html"); await page.waitForSelector(".l-start"); await page.clock.pauseAt(START);
       };
       const open = async (path, ready) => { await page.goto(base + path); await page.waitForSelector(ready, {timeout:8000}); };
-      const t = {reopen, open, click: s => page.locator(s).first().click({timeout:5000}), fill: (s, v) => page.fill(s, v), wait: ms => page.clock.runFor(ms)};
+      const t = {reopen, open, click: s => page.locator(s).first().click({timeout:10000}), fill: (s, v) => page.fill(s, v), wait: ms => page.clock.runFor(ms)};
       try {
         await reopen(); await scene(t); await page.evaluate(() => document.fonts.ready);
         shots[name] = await page.screenshot({animations:"disabled", caret:"hide"});
