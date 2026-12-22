@@ -72,7 +72,9 @@ git fetch -q origin main && curl -s https://denysuxui.github.io/Glossary-UI/ | c
 
 ## Репозиторій має лишатись відкритим
 
-Безкоштовний GitHub Pages працює лише з публічного репозиторію (Public). Закриєш репозиторій — сайт зникне. Тому особистого в проєкті не зберігаємо: його бачать усі.
+Безкоштовний GitHub Pages працює лише з публічного репозиторію (Public). Закриєш репозиторій — сайт зникне, і застосунок перестане відкриватись на телефоні ([документація](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility)). Тому особистого в проєкті не зберігаємо: його бачать усі.
+
+Якщо приватність колись стане потрібною: спершу план GitHub Pro, потім перемикання, і одразу перевірка на телефоні.
 
 ## Встановлення на телефон
 
