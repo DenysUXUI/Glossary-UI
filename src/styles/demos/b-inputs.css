@@ -1,0 +1,37 @@
+/* Демо · B Поля вводу. Розмітка — src/data/entries/b-inputs.js */
+.in,.ta,.sel{
+  width:100%;font:400 13px/1.3 var(--sans);color:var(--ink);
+  padding:8px 10px;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--r);
+}
+.in:focus,.ta:focus,.sel:focus{outline:2px solid var(--pcb);outline-offset:0;border-color:var(--pcb)}
+.ta{resize:none;height:62px}
+.lab{font-size:12px;font-weight:600;display:block;margin-bottom:4px}
+.lab .req{color:var(--danger)}
+.hint{font-size:11.5px;color:var(--muted);margin-top:4px}
+.err{font-size:11.5px;color:var(--danger);margin-top:4px;display:flex;gap:5px;align-items:center}
+.in.bad{border-color:var(--danger);background:var(--danger-soft)}
+.in.bad:focus{outline-color:var(--danger)}
+.affix{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.affix span{
+  background:var(--well);padding:8px 10px;font-family:var(--mono);font-size:12px;
+  color:var(--muted);display:grid;place-items:center;
+}
+.affix span:first-child{border-right:1px solid var(--line)}
+.affix span:last-child{border-left:1px solid var(--line)}
+.affix .in{border:0;border-radius:0}
+.affix .in:focus{outline-offset:-2px}
+.otp{display:flex;gap:6px}
+.otp i{
+  width:32px;height:38px;border:1px solid var(--line);border-radius:var(--r);
+  background:var(--surface);display:grid;place-items:center;
+  font:500 15px/1 var(--mono);font-style:normal;
+}
+.otp i.act{border-color:var(--pcb);outline:2px solid var(--pcb-soft)}
+.drop{
+  border:1.5px dashed var(--line);border-radius:var(--r);background:var(--surface);
+  padding:16px;text-align:center;width:100%;max-width:250px;
+}
+.drop b{display:block;font-size:12.5px}
+.drop small{color:var(--muted);font-size:11px}
+.counter{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px}

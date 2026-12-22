@@ -1,0 +1,10 @@
+/* Друк: лише каталог. З цих стилів збирається docs/katalog-ui-glosariusz.pdf */
+
+@media print{
+  .l-masthead,.l-tabbar,.l-toast,.l-banner,#v-learn,#v-prog{display:none!important}
+  .l-cathead,#v-cat{display:block!important}
+  body{background:var(--surface);padding:0}
+  .l-tag,.l-lang{display:none}
+  .l-entry{break-inside:avoid;page-break-inside:avoid;box-shadow:none;border:1px solid var(--border)}
+  .l-well{background-color:var(--surface-sunken)}
+}

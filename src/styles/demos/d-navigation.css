@@ -1,0 +1,72 @@
+/* Демо · D Навігація. Розмітка — src/data/entries/d-navigation.js */
+.crumb{display:flex;gap:6px;align-items:center;font-size:12px;flex-wrap:wrap;color:var(--muted)}
+.crumb a{color:var(--pcb);text-decoration:none}
+.crumb b{color:var(--ink);font-weight:600}
+.pag{display:flex;gap:4px;align-items:center}
+.pag a{
+  min-width:29px;height:29px;display:grid;place-items:center;font:500 12px var(--mono);
+  border:1px solid var(--line);border-radius:var(--r);background:var(--surface);
+  color:var(--ink);text-decoration:none;padding:0 6px;
+}
+.pag a.on{background:var(--pcb);border-color:var(--pcb);color:#fff}
+.pag span{color:var(--muted);padding:0 2px}
+.tabs{width:100%;max-width:270px}
+.tabs input{position:absolute;opacity:0;pointer-events:none}
+.tabs .tl{display:flex;border-bottom:1px solid var(--line)}
+.tabs .tl label{
+  padding:8px 12px;font-size:12.5px;cursor:pointer;color:var(--muted);
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+}
+.tabs .tp{padding:11px 2px;font-size:12.5px;display:none;color:var(--muted)}
+/* за порядком, не за id: у навчальній картці id мають суфікс (див. uniq) */
+.tabs input:nth-of-type(1):checked~.tl label:nth-child(1),
+.tabs input:nth-of-type(2):checked~.tl label:nth-child(2),
+.tabs input:nth-of-type(3):checked~.tl label:nth-child(3){color:var(--pcb);border-bottom-color:var(--pcb);font-weight:600}
+.tabs input:nth-of-type(1):checked~.p1,.tabs input:nth-of-type(2):checked~.p2,.tabs input:nth-of-type(3):checked~.p3{display:block}
+.menu{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:0 6px 18px rgba(20,24,26,.11);padding:4px;width:170px;
+}
+.menu a{
+  display:flex;justify-content:space-between;gap:10px;padding:6px 8px;font-size:12.5px;
+  color:var(--ink);text-decoration:none;border-radius:2px;
+}
+.menu a:hover{background:var(--well)}
+.menu a kbd{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.menu hr{border:0;border-top:1px solid var(--line-soft);margin:4px 0}
+.menu .dg{color:var(--danger)}
+.rail{
+  display:flex;flex-direction:column;gap:2px;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--r);padding:6px;width:66px;text-align:center;
+}
+.rail div{padding:6px 0;font-size:9px;font-family:var(--mono);color:var(--muted);border-radius:2px}
+.rail div.on{background:var(--pcb-soft);color:var(--pcb)}
+.rail div b{display:block;font-size:15px;font-family:var(--sans);margin-bottom:1px}
+.bnav{
+  display:flex;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r);width:100%;max-width:240px;
+}
+.bnav div{flex:1;text-align:center;padding:7px 0;font-size:9px;font-family:var(--mono);color:var(--muted)}
+.bnav div b{display:block;font-size:15px;font-family:var(--sans)}
+.bnav div.on{color:var(--pcb)}
+.steps{display:flex;align-items:center;gap:0;width:100%;max-width:260px}
+.steps .s{display:flex;flex-direction:column;align-items:center;gap:4px;flex:0 0 auto}
+.steps .s b{
+  width:23px;height:23px;border-radius:50%;display:grid;place-items:center;
+  font:500 11px var(--mono);border:1.5px solid var(--line);background:var(--surface);color:var(--muted);
+}
+.steps .s.done b{background:var(--pcb);border-color:var(--pcb);color:#fff}
+.steps .s.now b{border-color:var(--pcb);color:var(--pcb)}
+.steps .s span{font-size:9.5px;font-family:var(--mono);color:var(--muted)}
+.steps .ln{flex:1;height:1.5px;background:var(--line);margin:0 4px 15px}
+.steps .ln.done{background:var(--pcb)}
+.cmdk{background:var(--surface);border:1px solid var(--line);border-radius:5px;width:100%;max-width:250px;box-shadow:0 8px 22px rgba(20,24,26,.13);overflow:hidden}
+.cmdk .q{padding:9px 11px;border-bottom:1px solid var(--line-soft);font-size:12.5px;color:var(--muted);display:flex;gap:7px}
+.cmdk .g{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--muted);padding:7px 11px 3px}
+.cmdk .it{padding:6px 11px;font-size:12.5px;display:flex;justify-content:space-between}
+.cmdk .it.on{background:var(--pcb-soft)}
+.tbar{display:inline-flex;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.tbar button{border:0;background:transparent;padding:7px 9px;cursor:pointer;font:500 13px var(--sans);color:var(--muted)}
+.tbar button.on{background:var(--well);color:var(--pcb)}
+.tbar .sp{width:1px;background:var(--line);margin:5px 2px}
+.skip{background:var(--pcb);color:#fff;font-size:12px;padding:6px 11px;border-radius:var(--r)}

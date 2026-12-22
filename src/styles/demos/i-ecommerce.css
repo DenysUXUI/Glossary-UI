@@ -1,0 +1,26 @@
+/* Демо · I E-commerce. Розмітка — src/data/entries/i-ecommerce.js */
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);width:100%;max-width:186px;padding:10px}
+.pcard .im{height:56px;background:linear-gradient(115deg,#DDE4DE,#EDF1EC);border-radius:2px;margin-bottom:8px}
+.pcard .sym{font:500 10px var(--mono);color:var(--muted)}
+.pcard h4{margin:2px 0 5px;font-size:12px;line-height:1.3}
+.pcard .pr{font:600 14px var(--sans)}
+.pcard .pr s{font:400 10.5px var(--mono);color:var(--muted);margin-left:5px}
+.ptable{border-collapse:collapse;font-size:11px;background:var(--surface);border:1px solid var(--line)}
+.ptable td{padding:4px 9px;border-bottom:1px solid var(--line-soft);font-family:var(--mono)}
+.ptable tr:last-child td{border-bottom:0}
+.ptable tr.on td{background:var(--pcb-soft);color:var(--pcb);font-weight:600}
+.facet{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px;width:100%;max-width:190px;font-size:12px}
+.facet .ft{font:600 9.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.facet label{display:flex;gap:7px;align-items:center;padding:2.5px 0;cursor:pointer}
+.facet label span{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.facet input{accent-color:var(--pcb);width:14px;height:14px}
+.mini{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);width:100%;max-width:220px;padding:10px}
+.mini .li{display:flex;gap:8px;align-items:center;padding:5px 0;font-size:11.5px}
+.mini .li+.li{border-top:1px solid var(--line-soft)}
+.mini .th{width:26px;height:26px;border-radius:2px;background:linear-gradient(115deg,#DDE4DE,#EDF1EC);flex:0 0 auto}
+.mini .pz{margin-left:auto;font-family:var(--mono);font-size:11px}
+.mini .tot{display:flex;justify-content:space-between;border-top:1.5px solid var(--line);margin-top:7px;padding-top:7px;font:600 12px var(--sans)}
+.cmp{border-collapse:collapse;font-size:11px;background:var(--surface);border:1px solid var(--line)}
+.cmp th{font:600 9.5px var(--mono);text-transform:uppercase;color:var(--muted);padding:6px 8px;text-align:left;border-bottom:1px solid var(--line)}
+.cmp td{padding:5px 8px;border-bottom:1px solid var(--line-soft);font-family:var(--mono)}
+.cmp td.hl{background:var(--pcb-soft);color:var(--pcb);font-weight:600}

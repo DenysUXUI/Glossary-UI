@@ -1,0 +1,212 @@
+/* ДИЗАЙН-СИСТЕМА · КОМПОНЕНТИ. Один компонент на роль, префікс l- обов'язковий.
+   Опис і приклади: DESIGN.md, жива галерея: design-system/.
+
+   Стани живуть поруч із компонентом. :hover — тільки в @media (hover:hover) and (pointer:fine):
+   на iOS перший тап по елементу з :hover віддає hover замість кліку, кнопка лишається
+   підсвіченою і треба тапати вдруге. Для дотику є :active. */
+
+/* фокус з клавіатури — один для всіх контролів застосунку */
+:is(.l-btn,.l-row,.l-chip,.l-pl,.l-lang button,.l-tabbar button,.l-catitem,.l-hintbtn,.l-quit):focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px;
+}
+/* ці двоє торкаються краю, який обрізав би рамку: вона стоїть усередині */
+:is(.l-tabbar button,.l-catitem):focus-visible{outline-offset:-2px;border-radius:var(--r-sm)}
+
+/* іконка: обвідка 1.8, колір від тексту */
+.l-i{
+  width:22px;height:22px;flex:0 0 auto;
+  fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+}
+
+/* кнопка: primary · secondary · ghost · danger; розміри md (48) · sm (36) */
+.l-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);
+  min-height:48px;padding:0 var(--sp-5);
+  font:600 var(--fs-body)/1.25 var(--sans);text-align:center;text-decoration:none;
+  border:1px solid transparent;border-radius:var(--r-md);cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease),
+             color var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease);
+}
+.l-btn--primary{background:var(--accent);color:var(--on-accent)}
+.l-btn--secondary{background:var(--surface);color:var(--text);border-color:var(--border)}
+.l-btn--ghost{background:transparent;color:var(--accent);min-height:44px;padding:0 var(--sp-3)}
+.l-btn--danger{background:var(--surface);color:var(--danger);border-color:var(--border)}
+.l-btn--sm{min-height:36px;padding:0 var(--sp-3);font-size:var(--fs-small);border-radius:var(--r-sm)}
+.l-btn--block{width:100%}
+.l-btn[disabled]{background:var(--surface-muted);color:var(--text-2);border-color:transparent;cursor:default}
+
+@media (hover:hover) and (pointer:fine){
+  .l-btn--primary:not([disabled]):hover{background:var(--accent-hover)}
+  .l-btn--secondary:not([disabled]):hover,.l-btn--danger:not([disabled]):hover{border-color:var(--border-strong)}
+  .l-btn--ghost:not([disabled]):hover{background:var(--accent-soft)}
+}
+.l-btn--primary:not([disabled]):active{background:var(--accent-hover)}
+.l-btn--secondary:not([disabled]):active,.l-btn--danger:not([disabled]):active{background:var(--surface-sunken)}
+.l-btn--ghost:not([disabled]):active{background:var(--accent-soft)}
+
+/* картка — біла площина з тінню */
+.l-card{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-1)}
+.l-list{padding:0 var(--sp-4)}
+
+/* рядок: іконка · назва + підпис · значення · шеврон. Кнопка-картка */
+.l-row{
+  display:flex;align-items:center;gap:var(--sp-3);width:100%;padding:var(--sp-4);
+  text-align:left;font:inherit;color:var(--text);cursor:pointer;
+  background:var(--surface);border:1px solid transparent;border-radius:var(--r-lg);box-shadow:var(--sh-1);
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color var(--dur-fast) var(--ease),box-shadow var(--dur) var(--ease);
+}
+.l-row-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.l-row-txt b{font:600 var(--fs-lead)/var(--lh-ui) var(--sans)}
+.l-row-txt small{font:400 var(--fs-small)/var(--lh-ui) var(--sans);color:var(--text-2)}
+.l-ico{
+  flex:0 0 auto;width:44px;height:44px;display:grid;place-items:center;
+  border-radius:var(--r-md);background:var(--accent-soft);color:var(--accent);
+}
+.l-ico--solid{background:var(--accent);color:var(--on-accent)}
+.l-ico--sm{width:36px;height:36px;border-radius:calc(var(--r-md) - 2px)}
+.l-ico--sm .l-i{width:20px;height:20px}
+.l-num{flex:0 0 auto;font:600 var(--fs-title)/1 var(--sans);color:var(--accent);font-variant-numeric:tabular-nums}
+.l-chev{width:20px;height:20px;color:var(--text-2)}
+.l-row[disabled]{cursor:default;background:transparent;box-shadow:none;border:1px dashed var(--border)}
+.l-row[disabled] .l-ico{background:var(--surface-muted);color:var(--text-2)}
+.l-row[disabled] .l-row-txt b,.l-row[disabled] .l-num{color:var(--text-2)}
+
+@media (hover:hover) and (pointer:fine){ .l-row:not([disabled]):hover{box-shadow:var(--sh-2)} }
+.l-row:not([disabled]):active{background:var(--surface-sunken)}
+
+/* тег: стан, тип картки. --dot додає крапку кольору рівня */
+.l-tag{
+  display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 var(--sp-2);flex:0 0 auto;
+  font:600 var(--fs-micro)/1 var(--sans);white-space:nowrap;
+  color:var(--text-2);background:var(--surface-muted);border-radius:var(--r-full);
+}
+.l-tag--accent{color:var(--accent);background:var(--accent-soft)}
+.l-tag--danger{color:var(--danger-text);background:var(--danger-soft)}
+.l-tag--dot::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lv)}
+.l-lv0{--lv:var(--lv-0)} .l-lv1{--lv:var(--lv-1-fill)} .l-lv2{--lv:var(--lv-2-fill)} .l-lv3{--lv:var(--lv-3)}
+
+/* поле вводу */
+.l-field{
+  width:100%;height:44px;padding:0 var(--sp-3);margin:0;
+  font:400 var(--fs-lead)/1.2 var(--sans);          /* < 16px — iOS збільшує сторінку */
+  color:var(--text);background:var(--surface);
+  border:1px solid var(--border-strong);border-radius:var(--r-md);
+  -webkit-appearance:none;appearance:none;
+  transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),background-color var(--dur) var(--ease);
+}
+.l-field::placeholder{color:var(--text-3)}
+.l-field:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.l-field.ok{background:var(--accent-soft);border-color:var(--accent);color:var(--success-text)}
+.l-field.no{background:var(--danger-soft);border-color:var(--danger);color:var(--danger-text)}
+
+/* сегмент-контрол мови. Контрол локальний, стан глобальний (setLang) */
+.l-lang{
+  display:inline-flex;flex:0 0 auto;padding:2px;
+  background:var(--surface-muted);border-radius:var(--r-sm);
+}
+.l-lang button{
+  min-width:32px;min-height:28px;padding:0 var(--sp-2);       /* WCAG 2.2: зона дотику ≥ 24×24 */
+  font:600 var(--fs-micro)/1 var(--sans);letter-spacing:.04em;
+  color:var(--text-2);background:transparent;border:0;border-radius:calc(var(--r-sm) - 2px);cursor:pointer;
+  transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease),box-shadow var(--dur) var(--ease);
+}
+.l-lang button.on{background:var(--surface);color:var(--text);box-shadow:var(--sh-thumb)}
+
+@media (hover:hover) and (pointer:fine){ .l-lang button:not(.on):hover{color:var(--text)} }
+
+/* PL термін — тап копіює */
+.l-pl{
+  display:inline-flex;align-items:center;gap:var(--sp-2);max-width:100%;
+  padding:5px var(--sp-3) 5px 5px;
+  font:600 var(--fs-body)/1.3 var(--sans);color:var(--accent);text-align:left;
+  background:var(--accent-soft);border:0;border-radius:var(--r-sm);cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:background-color var(--dur-fast) var(--ease);
+}
+.l-pl-tag{
+  flex:0 0 auto;padding:3px 6px;font:600 var(--fs-micro)/1 var(--sans);letter-spacing:.04em;
+  color:var(--on-accent);background:var(--accent);border-radius:calc(var(--r-sm) - 5px);
+}
+
+@media (hover:hover) and (pointer:fine){ .l-pl:hover{background:var(--accent-soft-hover)} }
+.l-pl:active{background:var(--accent-soft-hover)}
+
+/* текст опису: пояснення · примітка · приклад фрази */
+.l-desc{margin:0;font-size:var(--fs-body);line-height:var(--lh-read)}
+.l-note{margin:var(--sp-2) 0 0;font-size:var(--fs-small);line-height:var(--lh-read);color:var(--text-2)}
+.l-note b{color:var(--text);font-weight:600}
+.l-ex{margin:var(--sp-3) 0 0;padding:var(--sp-3);background:var(--surface-sunken);border-radius:var(--r-md)}
+.l-exlab{display:block;margin-bottom:2px;font:600 var(--fs-caption)/var(--lh-ui) var(--sans);color:var(--text-2)}
+.l-ex p{margin:0;font-size:var(--fs-body);line-height:var(--lh-read)}
+.l-ex b{font-weight:600;color:var(--accent)}
+body.l-swap :is(.l-txt,.l-optdesc){animation:l-fade var(--dur) var(--ease)}
+@keyframes l-fade{from{opacity:.3}to{opacity:1}}
+/* позначка «цією мовою ще нема, показано UA» */
+.l-soon{
+  display:inline-block;margin-left:6px;padding:0 6px;vertical-align:1px;
+  font:500 var(--fs-micro)/18px var(--sans);color:var(--text-2);   /* виняток: висота самої мітки */
+  background:var(--surface-muted);border-radius:var(--r-full);
+}
+
+/* лунка: демо на крапковій сітці */
+.l-well{
+  display:flex;align-items:center;justify-content:center;min-height:120px;
+  padding:var(--sp-5) var(--sp-4);
+  background-color:var(--surface-sunken);
+  background-image:radial-gradient(var(--dot) 1px,transparent 1px);
+  background-size:12px 12px;background-position:-1px -1px;
+  border-top:1px solid var(--divider);
+}
+.l-well>*{max-width:100%}
+
+/* прогрес-бар */
+.l-progress{flex:1;height:6px;background:var(--track);border-radius:var(--r-full);overflow:hidden}
+.l-progress-fill{height:100%;background:var(--accent);border-radius:inherit;transition:width var(--dur-slow) var(--ease)}
+
+/* заголовок екрана */
+.l-pagehead{display:flex;flex-direction:column;gap:var(--sp-1);margin:0 0 var(--sp-6)}
+.l-eyebrow{margin:0;font:600 var(--fs-small)/var(--lh-ui) var(--sans);color:var(--accent)}
+.l-title{margin:0;font:600 var(--fs-display)/var(--lh-tight) var(--sans);letter-spacing:-.01em}
+.l-h2{margin:0;font:600 var(--fs-title)/var(--lh-tight) var(--sans)}
+.l-sub{margin:0;font-size:var(--fs-body);line-height:var(--lh-ui);color:var(--text-2)}
+.l-label{margin:var(--sp-6) var(--sp-1) var(--sp-2);font:600 var(--fs-small)/var(--lh-ui) var(--sans);color:var(--text-2)}
+.l-help{margin:var(--sp-2) var(--sp-1) 0;font-size:var(--fs-small);line-height:var(--lh-read);color:var(--text-2)}
+
+/* таб-бар — під великим пальцем */
+.l-tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:var(--z-tabbar);
+  background:var(--surface);box-shadow:0 -1px 0 var(--divider);
+  padding:0 env(safe-area-inset-right,0px) var(--safe-b) env(safe-area-inset-left,0px);
+}
+.l-tabbar-in{display:flex;max-width:480px;height:var(--tabbar-h);margin:0 auto;padding:0 var(--sp-3)}
+.l-tabbar button{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-1);
+  font:500 var(--fs-micro)/1.2 var(--sans);color:var(--text-2);
+  background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:color var(--dur) var(--ease);
+}
+.l-tabbar .l-i{width:24px;height:24px}
+.l-tabbar button.on{color:var(--accent);font-weight:600}
+
+@media (hover:hover) and (pointer:fine){ .l-tabbar button:not(.on):hover{color:var(--text)} }
+
+/* тост «skopiowano» — над таб-баром */
+.l-toast{
+  position:fixed;left:50%;z-index:var(--z-toast);max-width:calc(100% - 2 * var(--sp-4));
+  bottom:calc(var(--tabbar-h) + var(--safe-b) + var(--sp-3));
+  transform:translate(-50%,var(--sp-3));
+  padding:var(--sp-3) var(--sp-4);font:500 var(--fs-small)/1.3 var(--sans);
+  color:var(--surface);background:var(--text);border-radius:var(--r-md);box-shadow:var(--sh-2);
+  opacity:0;pointer-events:none;
+  transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease);
+}
+.l-toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* банер: проблема, про яку треба знати до кінця візиту */
+.l-banner{
+  max-width:var(--col);margin:0 auto var(--sp-4);padding:var(--sp-3) var(--sp-4);
+  font-size:var(--fs-small);line-height:var(--lh-read);
+  color:var(--warn);background:var(--warn-soft);border:1px solid var(--warn-border);border-radius:var(--r-md);
+}
+.l-banner b{display:block;color:var(--warn-strong)}

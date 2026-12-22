@@ -1,0 +1,47 @@
+/* Демо · L Типографіка. Розмітка — src/data/entries/l-typography.js */
+.tf-row{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line-soft)}
+.tf-row .cap{width:38px;flex:0 0 auto}
+.tf-row b{font-size:15px}
+.tf-row i{display:block;font-style:normal;font-size:12px}
+.tscale{display:flex;flex-direction:column;gap:3px;line-height:1.15}
+.tscale div{font-weight:500}
+.lh-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:7px 9px}
+.lh-box p{margin:2px 0 0;font-size:11.5px}
+.ls-row{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px 9px;font-size:12px}
+.kern{position:relative;padding-bottom:13px;font-size:23px;font-weight:600;letter-spacing:normal}
+.kern span{display:inline-block}
+.kern.bad span{margin-right:3px;letter-spacing:.04em}
+.kern i{position:absolute;bottom:0;left:0;font-style:normal}
+.ms-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:7px 9px}
+.ms-box p{margin:2px 0 0;font-size:11.5px;line-height:1.5}
+.anatomy{position:relative;width:100%;max-width:215px;height:82px}
+.an-lines{position:absolute;inset:0}
+.an-lines i{position:absolute;left:0;right:0;border-top:1px dashed #C9A9A2;font:500 7.5px var(--mono);color:#A9736A;font-style:normal;padding-left:2px}
+.an-asc{top:6px}
+.an-cap{top:12px}
+.an-x{top:32px;border-top-color:var(--pcb)!important;color:var(--pcb)!important}
+.an-base{top:62px;border-top-style:solid!important;border-top-color:var(--ink)!important;color:var(--ink)!important}
+.an-desc{top:76px}
+.an-word{position:absolute;left:88px;top:0;font-size:74px;line-height:82px;font-weight:500;color:var(--ink);letter-spacing:-.02em}
+.baseline-al{display:flex;flex-direction:column;gap:9px;width:100%;max-width:245px}
+.ba-row{position:relative;display:flex;align-items:center;gap:7px;font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px 9px;padding-right:44px}
+.ba-row .ic-sq{width:13px;height:13px;background:var(--pcb);border-radius:2px;flex:0 0 auto}
+.ba-row.bad .ic-sq{align-self:center;margin-bottom:0}
+.ba-row:not(.bad) .ic-sq{align-self:baseline;position:relative;top:1.5px}
+.ba-row .cap{position:absolute;right:8px;font-style:normal}
+.hier{width:100%;max-width:235px}
+.hier b{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.hier i{display:block;font-style:normal;font:500 9.5px var(--mono);color:var(--muted);letter-spacing:.05em;margin:3px 0 7px}
+.hier p{margin:0 0 8px;font-size:11.5px;color:var(--muted);line-height:1.5}
+.hier u{display:block;text-decoration:none;font-size:16px;font-weight:600;color:var(--pcb)}
+.wid{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:7px 9px}
+.wid p{margin:0 0 4px;font-size:11.5px;line-height:1.5}
+.wid.bad span{background:var(--danger-soft);outline:1px solid #E9BDB6}
+.wid i{font-style:normal}
+.ta-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:7px 9px}
+.ta-box p{margin:2px 0 0;font-size:11.5px;line-height:1.5;max-width:165px}
+.fig{display:flex;flex-direction:column;gap:2px}
+.fig i{font-style:normal;font-size:12.5px;text-align:right;display:block}
+.fig.prop i{font-variant-numeric:proportional-nums;font-family:var(--sans)}
+.fig.tab i{font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:11.5px}
+.uc-row{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px 9px;font-size:12.5px}

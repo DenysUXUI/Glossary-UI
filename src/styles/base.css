@@ -1,0 +1,15 @@
+/* База сторінки. Компоненти — components.css */
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--sans);font-size:var(--fs-body);line-height:var(--lh-read);
+  -webkit-font-smoothing:antialiased;
+  padding:0 env(safe-area-inset-right,0px) calc(var(--tabbar-h) + var(--safe-b)) env(safe-area-inset-left,0px);
+}
+a{color:var(--accent)}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}   /* виняток: вимикає рух */
+}

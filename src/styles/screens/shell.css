@@ -1,0 +1,6 @@
+/* Каркас: ширина сторінки, вкладки (одна видима) */
+
+.l-wrap{max-width:var(--page);margin:0 auto;padding:var(--sp-6) var(--sp-4) var(--sp-10)}
+body[data-view="cat"] .l-wrap{padding-top:var(--sp-4)}
+.l-view{display:none}
+.l-view.on{display:block}

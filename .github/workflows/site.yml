@@ -1,0 +1,68 @@
+# Перевіряє проєкт щоразу, коли зміни потрапляють на GitHub. Те, що в main пройшло перевірки, стає сайтом.
+#
+# Випуск вмикається один раз: Settings → Pages → Source → GitHub Actions.
+# Поки там «Deploy from a branch», останній крок пропускається, а сайт бере файли просто з гілки main.
+# Докладно: docs/release.md
+name: Сайт
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: read
+
+# У main запуски йдуть по черзі: старіший не випустить сайт після новішого. На іншій гілці новий пуш зупиняє попередню перевірку
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+# «Перевірки» на кожній гілці однакові з main, щоб у день випуску нічого не виконувалось уперше. Публікує лише main
+jobs:
+  check:
+    name: Перевірки
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      pages: ${{ steps.pages.outputs.source }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - name: Код, дані, дизайн-система, документи, тести
+        run: npm run check
+      - name: Зібрати сайт
+        run: npm run build
+      - name: Пройти зібраний сайт у браузері
+        run: npm run screens -- --site
+      - name: Дізнатись, звідки GitHub бере сайт
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type) || { echo "::error::GitHub не відповів, звідки бере сайт. Запусти ще раз: Re-run failed jobs"; exit 1; }
+          echo "source=$source" >> "$GITHUB_OUTPUT"
+          [ "$source" = workflow ] || echo "::notice::Сайт бере файли просто з гілки main ($source), випуск через перевірки ще не ввімкнено. Увімкнути: Settings → Pages → Source → GitHub Actions"
+      - name: Спакувати сайт для випуску
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  release:
+    name: Випуск
+    needs: check
+    if: github.ref == 'refs/heads/main' && needs.check.outputs.pages == 'workflow'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

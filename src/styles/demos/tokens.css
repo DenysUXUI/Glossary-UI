@@ -1,0 +1,16 @@
+/* Палітра демо. Демо в src/data імітують чужі інтерфейси, тому мають власні назви кольорів.
+   В інтерфейсі застосунку їх не використовувати. --surface, --danger*, --warn*, --sans, --mono
+   спільні з ../tokens.css. */
+
+:root{
+  --ink:#14181A;
+  --well:#F5F7F3;
+  --line:#D2D7D1;
+  --line-soft:#E3E7E2;
+  --muted:#5C6660;
+  --pcb:#0B5C43;
+  --pcb-soft:#E4EFE9;
+  --brass:#8A6516;
+  --brass-soft:#F3EDDD;
+  --r:3px;
+}

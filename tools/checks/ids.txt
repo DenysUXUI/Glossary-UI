@@ -1,0 +1,160 @@
+A-01 Button
+A-02 Icon button
+A-03 Floating action button
+A-04 Button group
+A-05 Segmented control
+A-06 Split button
+A-07 Link
+A-08 Call to action
+A-09 Disabled state
+B-01 Text field
+B-02 Textarea
+B-03 Label
+B-04 Placeholder
+B-05 Helper text
+B-06 Error message
+B-07 Prefix / suffix
+B-08 Character counter
+B-09 Search field
+B-10 Password field
+B-11 OTP input
+B-12 File upload
+B-13 Form
+B-14 Fieldset
+C-01 Checkbox
+C-02 Indeterminate checkbox
+C-03 Radio group
+C-04 Switch
+C-05 Select
+C-06 Combobox
+C-07 Multiselect
+C-08 Autocomplete
+C-09 Slider
+C-10 Range slider
+C-11 Stepper
+C-12 Date picker
+C-13 Date range picker
+C-14 Color picker
+C-15 Rating
+D-01 Header
+D-02 Footer
+D-03 Sidebar
+D-04 Navigation rail
+D-05 Tabs
+D-06 Breadcrumb
+D-07 Pagination
+D-08 Dropdown menu
+D-09 Context menu
+D-10 Mega menu
+D-11 Stepper (progress steps)
+D-12 Command palette
+D-13 Toolbar
+D-14 Bottom navigation
+D-15 Hamburger menu
+D-16 Skip link
+E-01 Card
+E-02 Accordion
+E-03 Disclosure
+E-04 Divider
+E-05 List
+E-06 Table
+E-07 Data table
+E-08 Tree view
+E-09 Scroll area
+E-10 Split view
+E-11 Grid
+E-12 Sticky element
+F-01 Modal
+F-02 Alert dialog
+F-03 Drawer
+F-04 Bottom sheet
+F-05 Popover
+F-06 Tooltip
+F-07 Hover card
+F-08 Backdrop
+F-09 Lightbox
+F-10 Banner
+G-01 Toast
+G-02 Alert
+G-03 Badge
+G-04 Status indicator
+G-05 Progress bar
+G-06 Indeterminate progress
+G-07 Spinner
+G-08 Skeleton
+G-09 Empty state
+G-10 Error state
+G-11 Meter
+H-01 Avatar
+H-02 Avatar group
+H-03 Chip
+H-04 Icon
+H-05 Thumbnail
+H-06 Carousel
+H-07 Chart
+H-08 Stat
+H-09 Timeline
+H-10 Kbd
+H-11 Code block
+H-12 Truncation
+I-01 Product card
+I-02 Product listing
+I-03 Facets
+I-04 Sort control
+I-05 Quantity selector
+I-06 Tiered pricing
+I-07 Stock indicator
+I-08 Mini cart
+I-09 Compare
+I-10 Wishlist
+I-11 BOM upload
+J-01 Interaction states
+J-02 Focus ring
+J-03 Loading state
+J-04 Leading / trailing icon
+J-05 Chevron
+J-06 Thumb / track
+J-07 Elevation
+J-08 Density
+J-09 Touch target
+J-10 Design token
+J-11 Slot
+J-12 Variant
+J-13 Affordance
+J-14 Safe area
+K-01 Padding
+K-02 Margin
+K-03 Gap
+K-04 Gutter
+K-05 Spacing scale
+K-06 Column grid
+K-07 Baseline grid
+K-08 Container
+K-09 Breakpoint
+K-10 Hug / Fill / Fixed
+K-11 Constraints
+K-12 Alignment
+K-13 Distribution
+K-14 Whitespace
+K-15 Optical alignment
+K-16 Aspect ratio
+K-17 Overflow
+K-18 Z-index
+K-19 Full-bleed
+K-20 Responsive vs adaptive
+L-01 Typeface vs Font
+L-02 Type scale
+L-03 Line height
+L-04 Letter spacing
+L-05 Kerning
+L-06 Measure
+L-07 Font weight
+L-08 x-height
+L-09 Baseline
+L-10 Type hierarchy
+L-11 Widow / Orphan
+L-12 Hanging conjunction
+L-13 Text alignment
+L-14 Tabular figures
+L-15 Uppercase / Small caps
+L-16 Optical size
