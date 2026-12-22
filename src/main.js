@@ -24,3 +24,7 @@ initTabs();
 
 go.start();
 renderCatalog();
+
+/* дійшли до кінця: index.html більше не чекає й не покаже «Aplikacja się nie wczytała» */
+document.body.dataset.started = "1";
+document.getElementById("loadfail").hidden = true;

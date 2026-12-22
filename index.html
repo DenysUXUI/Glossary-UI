@@ -64,8 +64,13 @@
 <!-- /модулі -->
 <script type="module" src="src/main.js"></script>
 <script>
-/* Стартовий екран малює main.js. Якщо після завантаження він порожній, щось не прийшло або впало: кажемо про це */
-addEventListener("load", () => { document.getElementById("loadfail").hidden = document.getElementById("v-learn").childElementCount > 0; });
+/* Останнім рядком main.js ставить на body позначку data-started. Немає її, коли сторінка завантажилась або минуло 10 секунд, —
+   щось не прийшло чи впало: кажемо про це. Прийде пізніше — main.js банер сховає */
+{
+  const tell = () => { document.getElementById("loadfail").hidden = !!document.body.dataset.started; };
+  addEventListener("load", tell);
+  setTimeout(tell, 10000);
+}
 </script>
 </head>
 <body data-view="learn">
