@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { globSync, readFileSync } from "node:fs";
 import { beforeEach, test } from "node:test";
 import * as P from "../src/engine/progress.js";
 import { fakeStorage, freezeTime, NOW } from "./helpers.js";
@@ -22,6 +23,12 @@ test("збереження й читання — той самий ключ і �
   assert.equal(box.get("katalog-ui-v1"), JSON.stringify({"A-01": {b:3, due:NOW, l:1, s:4}}));
   P.loadProgress();
   assert.deepEqual(P.progress, {"A-01": {b:3, due:NOW, l:1, s:4}});
+});
+
+test("ключі сховища ті самі, що в docs/flows/progress.md: за ними лежить прогрес людей", () => {
+  const stores = globSync(import.meta.dirname + "/../src/**/*.js").map(f => readFileSync(f, "utf8")).filter(src => src.includes("localStorage."));
+  const keys = stores.flatMap(src => src.match(/katalog-ui-[\w-]+/g) || []);
+  assert.deepEqual([...new Set(keys)].sort(), ["katalog-ui-cats", "katalog-ui-lang", "katalog-ui-v1"]);
 });
 
 test("зіпсоване сховище дає порожній прогрес", () => {

@@ -20,24 +20,44 @@ const NOT_SHOWN = {"l-swap": "анімація зміни мови на body"}; 
 const SHARED = /^--(surface|danger|danger-soft|danger-text|warn|warn-soft|warn-border|warn-strong|sans|mono)$/;   // спільне в застосунку й демо
 const HOVER_MEDIA = /\(hover:\s*hover\) and \(pointer:\s*fine\)/;
 
+/* Помилки самого запису. Браузер про них мовчить: пропускає правило або все до кінця файлу */
+const broken = new Set();
+
 /* CSS → [{at, selector, media, prop, value, excused}]; prop порожній — сам селектор */
 function parse(file){
   const raw = read(file), out = [], stack = [];
   const excused = new Set(raw.split("\n").flatMap((l, i) => l.includes("виняток:") ? [i + 1] : []));
   const css = raw.replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, " "));
   let start = 0, line = 1, from = 1;
+  const bad = text => broken.add(`${file}:${from}: ${text}`);
   for(let i = 0; i < css.length; i++){
     const ch = css[i];
-    if(ch === '"' || ch === "'"){ i = css.indexOf(ch, i + 1); continue; }
+    if(ch === '"' || ch === "'"){
+      const end = css.indexOf(ch, i + 1);
+      if(end < 0 || css.slice(i, end).includes("\n")){ bad("лапки не закрито"); return out; }
+      i = end; continue;
+    }
     if(ch === "\n"){ line++; if(!css.slice(start, i).trim()) from = line; continue; }
     if(!"{};".includes(ch)) continue;
     const text = css.slice(start, i).trim(), colon = text.indexOf(":");
     const media = stack.filter(x => x.startsWith("@")).join(" "), selector = stack.filter(x => !x.startsWith("@")).join(" ");
     const add = (prop, value) => out.push({at: `${file}:${from}`, selector: prop ? selector : text, media, prop, value, excused: excused.has(line)});
-    if(ch === "{"){ if(!text.startsWith("@") && !/@keyframes/.test(media)) add("", ""); stack.push(text); }
-    else { if(stack.length && colon > 0) add(text.slice(0, colon).trim(), text.slice(colon + 1).trim()); if(ch === "}") stack.pop(); }
+    if(ch === "{"){
+      if(stack.length && !stack.at(-1).startsWith("@")) bad(`«${text.split("\n").at(-1).trim()}» опинилось усередині «${stack.pop()}»: вище бракує дужки }`);
+      if(!text.startsWith("@") && !/@keyframes/.test(media)) add("", "");
+      stack.push(text);
+    } else {
+      if(stack.length && text){
+        const value = text.slice(colon + 1).trim();
+        if(colon < 1) bad(`«${text}» — немає двокрапки`);
+        else if(/[\w-]\s*:/.test(value.replace(/"[^"]*"|'[^']*'|\([^()]*\)/g, ""))) bad(`«${text.split("\n")[0].trim()}» — після цього бракує крапки з комою`);
+        else add(text.slice(0, colon).trim(), value);
+      }
+      if(ch === "}" && !stack.pop()) bad("зайва дужка }");
+    }
     start = i + 1; from = line;
   }
+  if(stack.length) bad(`«${stack.at(-1)}» — бракує дужки } в кінці`);
   return out;
 }
 
@@ -48,13 +68,16 @@ const kindOf = t => /^--sp-/.test(t.name) ? "відступ" : /^--fs-/.test(t.n
 const COLOR = /^(color|fill|stroke|background(-color|-image)?|border(-(top|right|bottom|left))?(-color)?|outline(-color)?|caret-color|accent-color)$/;
 /* [властивість, які ролі їй пасують, яке сире значення заборонене, що писати натомість] */
 const RULES = [
-  [/^(padding|margin|gap|row-gap|column-gap|scroll-margin|scroll-padding)/, ["відступ", "каркас"], v => (v.replace(/var\([^)]*\)/g, "").match(/[\d.]+(?=px)/g) || []).some(n => n > 6), "--sp-*"],
+  [/^(padding|margin|gap|row-gap|column-gap|scroll-margin|scroll-padding)/, ["відступ", "каркас"],
+    v => (v.replace(/var\([^)]*\)/g, "").match(/[\d.]+(px|r?em|%|v[wh]|ch|pt)/g) || []).some(n => !n.endsWith("px") || parseFloat(n) > 6), "--sp-*"],
   [/^font-size$/, ["розмір тексту"], v => /[\d.]+(px|r?em|%|pt)/.test(v), "--fs-*"],
-  [/^font$/, ["розмір тексту", "висота рядка", "шрифт"], v => /[\d.]+(px|r?em|pt)/.test(v), "--fs-* і --lh-*"],
+  [/^font$/, ["розмір тексту", "висота рядка", "шрифт"], v => /[\d.]+(px|r?em|pt)/.test(v) || /\b(?![456]00\b)\d{3}\b/.test(v), "--fs-* і --lh-*, вагу 400, 500 чи 600"],
+  [/^font-weight$/, [], v => !/^([456]00|inherit)$/.test(v), "400, 500 чи 600"],
   [/^line-height$/, ["висота рядка"], v => /\d/.test(v) && v !== "1", "--lh-*"],
   [/^font-family$/, ["шрифт"], v => !/^(var\(|inherit)/.test(v), "--sans чи --mono"],
   [/radius$/, ["радіус"], v => /[1-9][\d.]*(px|r?em)/.test(v.replace(/calc\([^)]*var\(--r-[^)]*\)[^)]*\)/g, "")), "--r-*"],
-  [/^box-shadow$/, ["тінь", "колір", "відступ"], () => false, "--sh-*"],
+  [/^box-shadow$/, ["тінь", "колір", "відступ"],           // без розмиття це рамка чи лінія, з розмиттям — тінь
+    v => v.split(/,(?![^(]*\))/).some(x => parseFloat(x.replace(/var\([^)]*\)/g, "").match(/-?[\d.]+(?:px)?/g)?.[2]) > 0), "--sh-*"],
   [/^(transition|animation)/, ["тривалість", "крива"], v => /(^|[\s,])[\d.]+m?s\b/.test(v), "--dur*"],
   [/^z-index$/, ["шар"], v => /\d/.test(v), "--z-*"],
   [COLOR, ["колір"], v => (v.replace(/var\([^)]*\)|[\d.]+\w*|url\([^)]*\)/g, " ").match(/[a-z][\w-]*/gi) || [])
@@ -81,7 +104,7 @@ export function run(){
     if(!prop){
       if(/:hover/.test(selector) && !HOVER_MEDIA.test(media)) err(at, `:hover лише в @media (hover:hover) and (pointer:fine), інакше на iOS кнопка натискається з другого разу`);
       const prefix = at.startsWith("design-system/") ? /^[gl]-/ : /^l-/;
-      for(const c of found(selector, /\.([a-z][\w-]*)/gi)) if(!prefix.test(c) && !STATES.includes(c)) err(at, `клас .${c} без префікса l-`);
+      for(const c of found(selector, /\.([a-z][\w-]*)/gi)) if(!prefix.test(c) && !STATES.includes(c)) err(at, `клас .${c} без префікса l-. Якщо це стан, який вмикає JS, додай його в STATES у tools/checks/design.js`);
       continue;
     }
     for(const name of found(value, /var\((--[\w-]+)/g)){
@@ -91,13 +114,23 @@ export function run(){
       const rule = RULES.find(([re]) => re.test(prop));
       if(rule && !rule[1].includes(kindOf(t))) err(at, `${prop}: ${name} — це ${kindOf(t)}, тут потрібен ${rule[3]}`);
     }
-    if(excused) continue;
+    if(excused || /forced-colors/.test(media)) continue;      // у режимі високого контрасту кольори дає система
     if(/#[0-9a-f]{3,8}\b|\b(rgb|hsl|oklch|lab|color)a?\(/i.test(value)) err(at, `${prop}: ${value} — колір поза токенами`);
     else { const rule = RULES.find(([re]) => re.test(prop)); if(rule && rule[2](value)) err(at, `${prop}: ${value} — сире значення, візьми ${rule[3]}`); }
   }
 
+  ["tokens.css", "demos/tokens.css", "main.css"].forEach(f => parse(S + f));      // тут перевіряємо лише запис: сирі значення живуть саме в токенах
+
+  /* ---------- main.css: підключено все і в правильному порядку ---------- */
+  const order = [...read(S + "main.css").matchAll(/@import url\("([^"]+)"\)/g)].map(m => m[1]);
+  const GROUPS = ["tokens.css", "base.css", "components.css", "screens/", "demos/", "print.css"], group = f => GROUPS.findIndex(g => f.startsWith(g));
+  order.forEach((f, i) => { if(i && group(f) < group(order[i - 1])) err(S + "main.css", `${f} стоїть після ${order[i - 1]}. Порядок: значення → база → компоненти → екрани → демо → друк, інакше чуже правило перекриє потрібне`); });
+  list(S + "**/*.css").map(f => f.slice(S.length)).filter(f => f !== "main.css" && !order.includes(f)).forEach(f => err(S + "main.css", `${f} не підключено, браузер його не побачить`));
+
   /* ---------- стилі демо ---------- */
   const demoCss = list(S + "demos/*.css").filter(f => !f.endsWith("tokens.css")).flatMap(parse);
+  for(const r of demoCss) if(!r.prop && !r.excused) for(const part of r.selector.split(/,(?![^(]*\))/))
+    if(!part.includes(".")) err(r.at, `«${part.trim()}» без класу торкнеться всього застосунку. Почни селектор із класу демо`);
   const demoLocal = new Set(demoCss.filter(r => r.prop.startsWith("--")).map(r => r.prop));
   const demoHtml = DATA.map(e => e.d).join("\n");
   const demoVars = [...demoCss.map(r => [r.at, r.value]), ...DATA.map(e => [e.id, e.d])];
@@ -132,6 +165,18 @@ export function run(){
     if(/style="[^"]*#[0-9a-f]{3}/i.test(text)) err(f, "колір у style=\"…\": стиль має жити в src/styles/ і брати токен");
   }
 
+  /* кнопка, посилання й поле показують, що фокус на них: інакше з клавіатури не видно, де ти */
+  const focused = new Set(rules.flatMap(r => !r.prop && /:focus/.test(r.selector) ? [...found(r.selector, /\.(l-[\w-]*\w)/g)] : []));
+  for(const [f, text] of [...js.filter(x => /^src\/(ui|screens)\//.test(x[0])), ["index.html", page]])
+    for(const [tag] of text.matchAll(/<(?:button|a|input|select|textarea|summary)\b[^>]*/g)){
+      const own = [...found(tag, /(?<![\w-])(l-[a-z][\w-]*\w)(?!["\w-]*"\s*\+)/g)];
+      if(own.length && !own.some(c => focused.has(c))) err(f, `.${own[0]} не має стилю :focus-visible. Додай його до спільного правила вгорі components.css`);
+    }
+
+  /* ---------- голос: DESIGN.md, Voice & Content Strategy ---------- */
+  for(const [f, text] of [...js.filter(x => /^src\/(ui|screens)\//.test(x[0])), ["index.html", page]])
+    for(const [word] of text.matchAll(/\p{L}+!(?!=|important)/gu)) err(f, `«${word}»: у написах без знаків оклику`);
+
   /* ---------- галерея ---------- */
   const groups = stories(page), items = groups.flatMap(g => g.items);
   const shown = new Set(items.flatMap(i => i.states).flatMap(s => [s.add, ...[...s.html.matchAll(/class="([^"]+)"/g)].flatMap(m => m[1].split(/\s+/))]));
@@ -162,5 +207,6 @@ export function run(){
   if(bar !== hex("--bg")) err("index.html", `theme-color ${bar}, а --bg ${hex("--bg")}`);
   ["theme_color", "background_color"].forEach(k => { if(manifest[k] && manifest[k].toUpperCase() !== hex("--bg")) err("manifest.webmanifest", `${k} ${manifest[k]}, а --bg ${hex("--bg")}`); });
 
+  errors.unshift(...broken);
   return {errors, warns, summary: `${app.length} токенів · ${items.length} компонентів · ${items.reduce((n, i) => n + i.states.length, 0)} станів у галереї · ${CONTRAST.length} пар контрасту`};
 }

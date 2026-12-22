@@ -18,7 +18,8 @@ if(changed.status === 0 && !changed.stdout.trim()) process.exit(0);     // ні�
 const check = run(process.execPath, ["tools/check.js"]);
 if(check.status === 0) process.exit(0);
 
-const text = (check.stdout + check.stderr).trim() || "перевірка не завершилась: " + (check.error?.message || check.signal);
+const stopped = check.status === null ? "\nПеревірка не завершилась: " + (check.error?.code === "ETIMEDOUT" ? "минуло 25 секунд" : check.error?.message || check.signal) : "";
+const text = (check.stdout + check.stderr).trim() + stopped;
 if(input.stop_hook_active)
   say({systemMessage: "npm run check досі червоний, автоматичне виправлення зупинено:\n" + text});
 say({decision: "block", reason: "npm run check знайшов помилки. Виправ їх. Якщо червоне навмисне, поясни власнику чому.\n\n" + text});

@@ -2,6 +2,7 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, globSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
+import { exportsOf, KNOWN, namesIn, split } from "../read-js.js";
 
 export const title = "Код";
 const ROOT = resolve(import.meta.dirname, "../..");
@@ -10,18 +11,7 @@ const LAYERS = ["lib", "data", "engine", "ui", "screens"];   // кожен ша�
 const rel = p => relative(ROOT, p).split("\\").join("/");
 const layerOf = f => LAYERS.indexOf(f.split("/")[1]);        // src/engine/… → 2; src/main.js → -1
 const screenOf = f => (f.match(/^src\/screens\/(\w+)/) || [])[1];     // learn · catalog · progress · nav · tabs
-const noComments = src => src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[\s;{}(,])\/\/.*$/gm, "$1");
 
-/* що модуль віддає назовні */
-function exportsOf(src){
-  const names = new Set();
-  for(const [, n] of src.matchAll(/^export\s+(?:async\s+)?(?:function\*?|class|let|const)\s+([\w$]+)/gm)) names.add(n);
-  for(const m of src.matchAll(/^export\s+const\s+([^;]+);/gm))            // export const A = 5, B = 10;
-    for(const [, n] of m[1].matchAll(/(?:^|,)\s*([\w$]+)\s*=/g)) names.add(n);
-  for(const [, list] of src.matchAll(/^export\s*\{([^}]+)\}/gm)) list.split(",").forEach(x => names.add(x.trim().split(/\s+as\s+/).pop()));
-  if(/^export\s+default\b/m.test(src)) names.add("default");
-  return names;
-}
 function importsOf(src){
   const out = [];
   for(const m of src.matchAll(/^(?:import|export)\s+(?:([^;"']*?)\s+from\s+)?["']([^"']+)["']/gm)){
@@ -29,8 +19,7 @@ function importsOf(src){
     const braces = what.match(/\{([^}]*)\}/);
     if(braces) braces[1].split(",").map(x => x.trim().split(/\s+as\s+/)[0]).filter(Boolean).forEach(n => names.push(n));
     if(/^[\w$]+/.test(what.replace(/\{[^}]*\}/, "").trim())) names.push("default");
-    const whole = what.match(/^[\w$]+/)?.[0] || what.match(/\*\s+as\s+([\w$]+)/)?.[1];    // import x from … · import * as x from …
-    out.push({from: m[2], names, whole});
+    out.push({from: m[2], names});
   }
   return out;
 }
@@ -41,27 +30,28 @@ function syntaxErrors(files){
     for(const f of process.argv.slice(1)) try { new vm.SourceTextModule(fs.readFileSync(f, "utf8")); } catch { console.log(f); }`;
   const node = args => spawnSync(process.execPath, args, {cwd: ROOT, encoding: "utf8"});
   const broken = node(["--experimental-vm-modules", "--no-warnings", "--input-type=commonjs", "-e", script, ...files]).stdout.split("\n").filter(Boolean);
-  return broken.map(f => {                     // рядок і причину скаже сам Node
+  return new Map(broken.map(f => {             // рядок і причину скаже сам Node
     const {stderr} = node(["--check", f]);
-    return `${f}:${(stderr.match(/:(\d+)\n/) || [])[1]}: ${(stderr.match(/SyntaxError: .*/) || ["не читається"])[0]}`;
-  });
-}
-
-/* Чуже ім'я використано, а імпорту немає. Браузер покаже це лише тоді, коли відкриєш саме той екран */
-function forgotten(src, names){
-  const code = noComments(src).replace(/^(?:import|export)\s[^;]*?from[^;]*;/gm, "");
-  const local = new Set([         // оголошене тут: змінні, функції, параметри
-    /(?:const|let|function\*?|class)\s+([\w$]+)/g, /(?:const|let)\s*[{[]([^=;]*?)[}\]]\s*=/g, /,\s*([\w$]+)\s*=(?![=>])/g,
-    /([\w$]+)\s*=>/g, /\(([^()]*)\)\s*=>/g, /(?:function\s*[\w$]*|^\s*(?!if\b|for\b|while\b|switch\b)[\w$]+)\s*\(([^()]*)\)\s*\{/gm
-  ].flatMap(re => [...code.matchAll(re)].flatMap(m => m[1].match(/[\w$]+/g) || [])));
-  return names.filter(n => !local.has(n) && new RegExp(`(?<![\\w.$"'\`#/-]|\\w: )${n}(?=\\s*(?:[(.[,;)}\\]]|[!=]==))`).test(code));
+    return [f, `${f}:${(stderr.match(/:(\d+)\n/) || [])[1]}: ${(stderr.match(/SyntaxError: .*/) || ["не читається"])[0]}`];
+  }));
 }
 
 export function run({fix} = {}){
   const js = pattern => globSync(pattern, {cwd: ROOT}).map(f => f.split("\\").join("/")).sort();
-  const files = js("{src,design-system}/**/*.js"), errors = syntaxErrors([...files, ...js("{tools,tests,.claude}/**/*.js")]), warns = [];
+  const files = js("{src,design-system}/**/*.js"), helpers = js("{tools,tests,.claude}/**/*.js"), broken = syntaxErrors([...files, ...helpers]);
+  const errors = [...broken.values()], warns = [];
   const sources = new Map(files.map(f => [f, readFileSync(join(ROOT, f), "utf8")]));
-  const graph = new Map(), exported = new Set([...sources].filter(([f]) => !f.startsWith("src/data/entries/")).flatMap(([, src]) => [...exportsOf(src)]));
+  const exported = new Map([...sources].map(([f, src]) => [f, exportsOf(src)])), graph = new Map();
+
+  /* Ім'я використано, але ніхто його не оголосив і не імпортував. Браузер покаже це лише тоді, коли відкриєш саме той екран */
+  for(const f of [...files, ...helpers].filter(f => !broken.has(f))){
+    const {missing, idle} = namesIn(sources.get(f) ?? readFileSync(join(ROOT, f), "utf8"), files.includes(f) ? KNOWN.browser : KNOWN.node);
+    for(const n of missing){
+      const from = files.find(x => exported.get(x).has(n));
+      errors.push(`${f}: імені ${n} немає в цьому файлі. ${from ? `Його віддає ${from}: додай імпорт` : "Одруківка або забутий імпорт"}`);
+    }
+    idle.forEach(n => errors.push(`${f}: імпорт ${n} ніхто не використовує, прибери його`));
+  }
 
   for(const [f, src] of sources){
     const lines = src.split("\n").length;
@@ -73,8 +63,7 @@ export function run({fix} = {}){
       if(!existsSync(join(ROOT, target))){ errors.push(`${f}: файлу ${from} немає`); continue; }
       if(!sources.has(target)) continue;
       graph.get(f).push(target);
-      const has = exportsOf(sources.get(target));
-      names.filter(n => !has.has(n)).forEach(n => errors.push(`${f}: ${target} не експортує ${n}`));
+      names.filter(n => !exported.get(target).has(n)).forEach(n => errors.push(`${f}: ${target} не експортує ${n}`));
       if(f.startsWith("src/") && layerOf(f) >= 0 && layerOf(target) > layerOf(f))
         errors.push(`${f}: шар ${LAYERS[layerOf(f)]} не може імпортувати ${LAYERS[layerOf(target)]} (${target}). Напрямок: ${LAYERS.join(" ← ")}`);
       if(f.startsWith("src/ui/") && target.startsWith("src/engine/")) errors.push(`${f}: компонент не читає engine (${target}). Дані він отримує аргументом: тоді його видно в галереї в будь-якому стані`);
@@ -82,23 +71,21 @@ export function run({fix} = {}){
         errors.push(`${f}: один екран не імпортує інший (${target}). Перехід — через go із src/screens/nav.js`);
       if(f.startsWith("src/") && target.startsWith("design-system/")) errors.push(`${f}: застосунок не залежить від галереї (${target})`);
     }
-    if(!f.startsWith("src/data/entries/")){          // у записах лише тексти й демо
-      const known = new Set([...exportsOf(src), ...importsOf(src).flatMap(i => [...i.names, i.whole])]);
-      forgotten(src, [...exported].filter(n => !known.has(n))).forEach(n => errors.push(`${f}: ${n} використано без імпорту`));
-    }
-    if(f.startsWith("src/")){
-      const plain = noComments(src);
-      if(/^(?:(?:export )?(?:const|let)\b[^\n]*=\s*)?await\b/m.test(plain)) errors.push(`${f}: await поза функцією. Старт застосунку чекав би на нього`);
-      if(/\bimport\(/.test(plain)) errors.push(`${f}: import() посеред роботи. Збірка складає все в один файл, імпортуй угорі`);
-      if(/<[^>]*\son[a-z]+=/.test(plain)) errors.push(`${f}: обробник усередині HTML. Модулі таких функцій не бачать, додай його в JavaScript`);
-    }
-    if(/^src\/(lib|data|engine)\//.test(f) && /\b(document|window)\b/.test(noComments(src).replace(/`[\s\S]*?`|"[^"\n]*"/g, "")))
+    if(!f.startsWith("src/")) continue;
+    const {code, text} = split(src);
+    const hole = code.match(/[[,](?=\s*,)/);
+    if(hole) errors.push(`${f}:${code.slice(0, hole.index).split("\n").length}: дві коми підряд. У списку з'явиться порожнє місце, і застосунок на ньому впаде`);
+    if(/^(?:(?:export )?(?:const|let)\b[^\n]*=\s*)?await\b/m.test(code)) errors.push(`${f}: await поза функцією. Старт застосунку чекав би на нього`);
+    if(/\bimport\(/.test(code)) errors.push(`${f}: import() посеред роботи. Збірка складає все в один файл, імпортуй угорі`);
+    if(/\bdebugger\b|\bconsole\./.test(code)) errors.push(`${f}: console або debugger. Це для пошуку помилок, у застосунку їх не лишаємо`);
+    if(/<[^>]*\son[a-z]+=/.test(text)) errors.push(`${f}: обробник усередині HTML. Такий запис не бачить функцій, які живуть у модулях. Додай обробник у JavaScript`);
+    if(/^src\/(lib|data|engine)\//.test(f) && /\b(document|window)\b/.test(code))
       errors.push(`${f}: шар ${f.split("/")[1]} не торкається сторінки (document, window) — інакше його не перевірити без браузера`);
   }
 
   /* файл є на диску, але git його ігнорує: у репозиторій і на сайт він не потрапить */
   try {
-    const seen = new Set(execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "src", "design-system"], {cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"]}).split("\n"));
+    const seen = new Set(execFileSync("git", ["ls-files", "-z", "--cached", "--others", "--exclude-standard", "src", "design-system"], {cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"]}).split("\0"));
     globSync("{src,design-system}/**/*.*", {cwd: ROOT}).map(f => f.split("\\").join("/")).filter(f => !seen.has(f))
       .forEach(f => errors.push(`${f}: git ігнорує цей файл, перевір .gitignore`));
   } catch { warns.push("не вдалось запитати git, чи всі файли потраплять у репозиторій"); }

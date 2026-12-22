@@ -15,7 +15,7 @@
 .sw input:checked + i{background:var(--pcb)}
 .sw input:checked + i::after{transform:translateX(16px)}
 .sw input:focus-visible + i{outline:2px solid var(--ink);outline-offset:2px}
-input[type=range]{accent-color:var(--pcb);width:100%}
+input[type=range]{accent-color:var(--pcb);width:100%}   /* виняток: у застосунку повзунків немає */
 .dual{position:relative;height:26px;width:100%;max-width:230px}
 .dual .trk{position:absolute;top:11px;left:0;right:0;height:4px;background:#CBD3CD;border-radius:9px}
 .dual .fil{position:absolute;top:11px;left:26%;right:22%;height:4px;background:var(--pcb);border-radius:9px}
