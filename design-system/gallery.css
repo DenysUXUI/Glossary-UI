@@ -43,5 +43,6 @@ ul.g-text{padding-left:var(--sp-5)}
 .g-box{background:var(--accent)}
 .g-plate{height:32px;background:var(--surface);border-radius:var(--r-sm)}
 .g-pairs{width:100%;max-width:720px;border-collapse:collapse;font-size:var(--fs-small)}
-.g-pairs td{padding:var(--sp-2) var(--sp-3) var(--sp-2) 0;border-bottom:1px solid var(--divider)}
+.g-pairs :is(th,td){padding:var(--sp-2) var(--sp-3) var(--sp-2) 0;border-bottom:1px solid var(--divider);text-align:left}
+.g-pairs th{font-weight:500;color:var(--text-2)}
 .g-aa{display:inline-block;padding:var(--sp-1) var(--sp-2);border-radius:var(--r-sm);font-weight:600}

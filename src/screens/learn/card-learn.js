@@ -3,8 +3,7 @@ import { checkTyped, hintedTooMuch, TRIES } from "../../engine/answers.js";
 import { recordOf } from "../../engine/progress.js";
 import { finishCard, session } from "../../engine/session.js";
 import { norm } from "../../lib/text.js";
-import { actionsHTML, buttonHTML, nextHTML, promptHTML, revealHTML, stageHTML, typeFormHTML } from "../../ui/components.js";
-import { ICON } from "../../ui/icons.js";
+import { actionsHTML, nextHTML, promptHTML, revealHTML, stageHTML, typeFormHTML, waysHTML } from "../../ui/components.js";
 import { go } from "../nav.js";
 import { armSwipe } from "./swipe.js";
 import { focusTo, mountCard } from "./view.js";
@@ -19,10 +18,7 @@ export function renderLearnCard(e){
     ${stageHTML(e)}
     ${promptHTML(e.en, e.alt)}
     <div class="l-hint">Powiedz po polsku — potem sprawdź się.</div>
-    <div class="l-ways" id="ways">
-      ${buttonHTML({id:"w-eye", icon:ICON.eye, label:"Pokaż"})}
-      ${buttonHTML({id:"w-kbd", icon:ICON.kbd, label:"Napisz"})}
-    </div>`});
+    ${waysHTML()}`});
   byId("w-eye").onclick = () => reveal(e, null);
   byId("w-kbd").onclick = () => typeMode(e);
 }

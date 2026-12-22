@@ -9,7 +9,7 @@ import { BY_ID, CATS, DATA } from "../src/data/index.js";
 import { STATE_NAMES } from "../src/engine/progress.js";
 import * as c from "../src/ui/components.js";
 import { ICON } from "../src/ui/icons.js";
-import { langHTML, shortHTML, txtHTML } from "../src/ui/language.js";
+import { langHTML, shortHTML, soonHTML, txtHTML } from "../src/ui/language.js";
 import { termHTML } from "../src/ui/term.js";
 import { pick } from "./read.js";
 
@@ -17,16 +17,16 @@ const s = (name, html, add = "", to = "") => ({name, html, add, to});
 
 /* справжні записи: звичайний і найдовші, бо саме на них ламається верстка */
 const e = BY_ID["A-01"], similar = BY_ID["F-02"];
-const longest = key => DATA.toSorted((a, b) => b[key].length - a[key].length)[0];
+const longest = key => [...DATA].sort((a, b) => b[key].length - a[key].length)[0];
 const longEn = longest("en"), longPl = longest("pl"), longUa = longest("ua");
 const noted = DATA.find(x => x.note), noAlt = {...e, alt:""};
 
 const btn = opts => c.buttonHTML({label:"Pamiętam", ...opts});
 const row = opts => c.rowHTML({id:"m", icon:ICON.plus, title:"Nowe pojęcia", note:"Najpierw wybierasz, czego chcesz się uczyć", end:c.rowNumHTML(5), ...opts});
-const cat = opts => `<div class="l-card l-catlist">${c.catItemHTML({key:"A", mark:"01", title:CATS.A[1], note:CATS.A[0] + " · 9", pct:"3/9", on:true, ...opts})}</div>`;
+const cat = opts => c.catListHTML(c.catItemHTML({key:"A", mark:"01", title:CATS.A[1], note:CATS.A[0] + " · 9", pct:"3/9", on:true, ...opts}));
 const card = (label, meta, done, body) => c.cardHTML({label, meta, done, target:5, body});
 const hint = text => `<div class="l-hint">${text}</div>`;
-const ways = `<div class="l-ways">${btn({icon:ICON.eye, label:"Pokaż"})}${btn({icon:ICON.kbd, label:"Napisz"})}</div>`;
+const ways = c.waysHTML();
 
 /* page — текст index.html */
 export function stories(page){
@@ -47,6 +47,7 @@ export function stories(page){
       s("головний режим", row({iconCls:"l-ico--solid"})), s("звичайний", row({icon:ICON.repeat, title:"Powtórka", note:"Termin minął — czas sprawdzić", end:c.rowNumHTML(10)})),
       s("наведення", row({iconCls:"l-ico--solid"}), "is-hover"), s("натиск", row({iconCls:"l-ico--solid"}), "is-active"), s("фокус", row({iconCls:"l-ico--solid"}), "is-focus"),
       s("вимкнений", row({icon:ICON.repeat, title:"Powtórka", note:"Najbliższa: za 2 dni · 5 pojęć", end:c.rowNumHTML(0), disabled:true})),
+      s("вимкнений, наборів немає", row({icon:ICON.pair, title:"Co jest co?", note:"Wybrane kategorie nie mają takich zestawów", end:c.rowNumHTML(0), disabled:true})),
       s("вхід далі, довгий підпис", row({cls:"l-filter", icon:ICON.filter, iconCls:"l-ico--sm", title:"Wybrane kategorie: 5", note:["A","B","C","D","E"].map(k => CATS[k][1]).join(" · "), end:ICON.chev}))
     ]},
     {cls:"l-catitem", wide:true, states:[
@@ -76,7 +77,7 @@ export function stories(page){
     ]},
     {cls:"l-txt", wide:true, states:[
       s("опис і приклад фрази", `<div class="l-txt">${txtHTML(e)}</div>`), s("з приміткою", `<div class="l-txt">${txtHTML(noted)}</div>`),
-      s("найдовший опис", `<div class="l-txt">${txtHTML(longUa)}</div>`), s("без перекладу (PL чи EN вибрано)", `<p class="l-desc">${e.ua}<span class="l-soon">PL wkrótce</span></p>`),
+      s("найдовший опис", `<div class="l-txt">${txtHTML(longUa)}</div>`), s("без перекладу (PL чи EN вибрано)", `<p class="l-desc">${e.ua}${soonHTML("pl")}</p>`),
       s("перше речення", shortHTML(e))
     ]},
     {cls:"l-pagehead", wide:true, states:[
@@ -109,14 +110,14 @@ export function stories(page){
       s("до відповіді", c.optionHTML(e, 0)), s("наведення", `<div class="l-opts">${c.optionHTML(e, 0)}</div>`, "is-hover", ".l-optdemo"), s("фокус", c.optionHTML(e, 0), "is-focus", ".l-optpick"),
       s("правильний", c.optionHTML(e, 0, {state:"ok", tag:c.tagHTML("✓ Poprawny", "accent")})), s("хибний вибір", c.optionHTML(similar, 0, {state:"no", tag:c.tagHTML("✗ Twój wybór", "danger")})),
       s("інший варіант", c.optionHTML(similar, 0, {state:"", tag:""})),
-      s("рядок над варіантами", `<div class="l-pairbar"><p class="l-verdict ok">✓ Tak, dobrze</p>${langHTML()}</div><div class="l-pairbar"><p class="l-verdict no">✗ Nie tym razem</p>${langHTML()}</div>`)
+      s("рядок над варіантами", c.pairBarHTML() + c.pairBarHTML(true) + c.pairBarHTML(false))
     ]},
     {cls:"l-done", wide:true, states:[s("після сесії", c.doneHTML({text:"5 kart · 80% trafnych", again:"Jeszcze pięć pojęć"})), s("усе вже знайоме", c.doneHTML({text:"Nic do zrobienia", again:"Jeszcze pięć pojęć"}))]}
   ]},
 
   {title:"Каталог", items:[
     {cls:"l-entry", wide:true, states:[s("звичайний", c.entryHTML(e, c.stateTagHTML(0, STATE_NAMES[0]))), s("найдовший термін", c.entryHTML(longPl, c.stateTagHTML(2, STATE_NAMES[2]))), s("без синоніма", c.entryHTML(noAlt, c.stateTagHTML(1, STATE_NAMES[1])))]},
-    {cls:"l-sec", wide:true, states:[s("заголовок секції", c.sectionHTML({key:"A", num:"01", title:CATS.A[1], titleUa:CATS.A[0], body:""})), s("порожній пошук", `<div class="l-empty">Nic nie znaleziono. Spróbuj krótszego słowa albo nazwy po angielsku.</div>`)]}
+    {cls:"l-sec", wide:true, states:[s("заголовок секції", c.sectionHTML({key:"A", num:"01", title:CATS.A[1], titleUa:CATS.A[0], body:""})), s("порожній пошук", c.emptyHTML("Nic nie znaleziono. Spróbuj krótszego słowa albo nazwy po angielsku."))]}
   ]},
 
   {title:"Прогрес", items:[

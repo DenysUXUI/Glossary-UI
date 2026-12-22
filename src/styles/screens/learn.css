@@ -52,8 +52,8 @@
 }
 .l-swipe{will-change:transform}
 .l-prompt{padding:var(--sp-4) var(--sp-5) 0}
-.l-big{font:600 var(--fs-display)/var(--lh-tight) var(--sans);letter-spacing:-.01em}
-.l-prompt .l-big:focus,.l-reveal:focus{outline:none}     /* фокус тут — точка читання, не дія */
+.l-big{margin:0;font:600 var(--fs-display)/var(--lh-tight) var(--sans);letter-spacing:-.01em}
+#v-learn h1:focus,.l-reveal:focus{outline:none}     /* фокус тут — точка читання, не дія */
 .l-hint{padding:var(--sp-2) var(--sp-5) 0;font-size:var(--fs-small);line-height:var(--lh-ui);color:var(--text-2)}
 .l-hint b{color:var(--text)}
 .l-hint--end:last-child{padding-bottom:var(--sp-5)}

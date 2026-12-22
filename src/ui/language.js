@@ -19,7 +19,7 @@ function txtOf(e){
   const t = e.o && e.o[lang], nt = e.nt && e.nt[lang];
   return {t: t || e.ua, note: nt || e.note || "", ex:(e.ex&&e.ex[lang])||"", soon: !t};
 }
-const soonHTML = () => `<span class="l-soon" lang="${lang}">${SOON[lang]}</span>`;
+export const soonHTML = (l = lang) => `<span class="l-soon" lang="${l}">${SOON[l]}</span>`;
 
 /* lang — тут, щоб setLang оновлював його разом з текстом: VoiceOver
    читає кожен блок своєю мовою (без перекладу — український текст) */

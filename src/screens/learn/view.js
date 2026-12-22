@@ -13,17 +13,17 @@ export function mountCard({label, meta, done, body}){
   document.getElementById("quit").onclick = () => { endSession(); go.start(); };
 }
 
-/* Картка перемальовується через innerHTML — без цього фокус падав би на body.
+/* Екран перемальовується через innerHTML — без цього фокус падав би на body.
    refocus = «фокус був усередині навчання»: після перемальовки повертаємо його */
 let refocus = false;
 export const noteFocus = () => { refocus = refocus || view.contains(document.activeElement); };
 export const focusTo = el => { if(el) el.focus({preventScroll:true}); };
 
-/* на назву нової картки, а на екрані «Gotowe» — на «Jeszcze…» */
+/* на заголовок нового екрана, а на «Gotowe» — на «Jeszcze…» */
 export function restoreFocus(){
   if(!refocus) return;
   refocus = false;
-  const h = view.querySelector(".l-prompt .l-big");
+  const h = view.querySelector("h1");
   if(h) h.tabIndex = -1;
-  focusTo(h || document.getElementById("again"));
+  focusTo(document.getElementById("again") || h);
 }

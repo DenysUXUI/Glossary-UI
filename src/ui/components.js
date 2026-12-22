@@ -35,6 +35,9 @@ export const catItemHTML = ({key, mark, title, note, pct, on, cls = ""}) =>
     ${pct ? `<span class="l-pct">${pct}</span>` : ""}
     <span class="l-catbox">${ICON.check}</span></button>`;
 
+/* Список рядків-чекбоксів · .l-catlist */
+export const catListHTML = items => `<div class="l-card l-catlist">${items}</div>`;
+
 /* Тег · .l-tag. kind: "" нейтральний · accent · danger */
 export const tagHTML = (text, kind) => `<span class="${cx("l-tag", kind && "l-tag--" + kind)}">${text}</span>`;
 /* Тег стану запису: крапка кольору рівня 0–3 і назва стану */
@@ -78,7 +81,14 @@ export const stageHTML = e => `<div class="l-stage" inert>${uniq(e.d, "-q")}</di
 
 /* Питання картки · .l-prompt: EN назва й рядок під нею (синонім або PL термін) */
 export const promptHTML = (title, sub, subLang = "en") =>
-  `<div class="l-prompt"><div class="l-big" lang="en">${esc(title)}</div>${sub ? `<div class="l-alt" lang="${subLang}">${esc(sub)}</div>` : ""}</div>`;
+  `<div class="l-prompt"><h1 class="l-big" lang="en">${esc(title)}</h1>${sub ? `<div class="l-alt" lang="${subLang}">${esc(sub)}</div>` : ""}</div>`;
+
+/* Два способи відповісти · .l-ways: подивитись або написати */
+export const waysHTML = () =>
+  `<div class="l-ways" id="ways">
+    ${buttonHTML({id:"w-eye", icon:ICON.eye, label:"Pokaż"})}
+    ${buttonHTML({id:"w-kbd", icon:ICON.kbd, label:"Napisz"})}
+  </div>`;
 
 /* Дві дії внизу картки · .l-act — вони ж показують напрямок свайпу */
 export const actionsHTML = (left, right) =>
@@ -122,11 +132,19 @@ const optionCaptionHTML = (e, tag) =>
     <div class="l-opthead"><span class="l-optname"><b lang="en">${esc(e.en)}</b><span class="l-plin" lang="pl">${esc(e.pl)}</span></span>${tag}</div>
     ${shortHTML(e)}</div>`;
 
+/* Рядок над варіантами · .l-pairbar: спершу питання, після відповіді вердикт і перемикач мови.
+   Екран міняє текст у тому самому <p>: якби елемент замінили, role="status" промовчав би */
+export const verdict = ok => ok ? {cls:"l-verdict ok", text:"✓ Tak, dobrze"} : {cls:"l-verdict no", text:"✗ Nie tym razem"};
+export const pairBarHTML = ok => {
+  const {cls, text} = ok === undefined ? {cls:"l-hint", text:"Który to? Te pojęcia najłatwiej pomylić."} : verdict(ok);
+  return `<div class="l-pairbar"><p class="${cls}" id="fbk" role="status">${text}</p>${ok === undefined ? "" : langHTML()}</div>`;
+};
+
 /* Підсумок сесії · .l-done */
 export const doneHTML = ({text, again}) =>
   `<div class="l-done">
     <div class="l-done-ico">${ICON.check}</div>
-    <div class="l-big">Gotowe</div>
+    <h1 class="l-big">Gotowe</h1>
     <p>${text}</p>
     ${buttonHTML({id:"again", kind:"primary", block:true, label:again})}
     ${buttonHTML({id:"back", block:true, label:"Wróć"})}
@@ -157,6 +175,9 @@ export const sectionHTML = ({key, num, title, titleUa, body}) =>
     <span class="l-secnum">${num}</span>
     <h2 class="l-sectitle">${title}</h2><span class="l-secua" lang="uk">${titleUa}</span></div>
     ${body}</section>`;
+
+/* Порожній результат · .l-empty: що сталось і що зробити */
+export const emptyHTML = text => `<div class="l-empty">${text}</div>`;
 
 /* ---------- прогрес ---------- */
 

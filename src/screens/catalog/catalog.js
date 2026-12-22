@@ -2,7 +2,7 @@
 import { CATS, DATA, ORDER } from "../../data/index.js";
 import { boxOf, STATE_NAMES, stateOf } from "../../engine/progress.js";
 import { norm, plural } from "../../lib/text.js";
-import { entryHTML, sectionHTML, stateTagHTML } from "../../ui/components.js";
+import { emptyHTML, entryHTML, sectionHTML, stateTagHTML } from "../../ui/components.js";
 import { fixDemos } from "../../ui/demo.js";
 import { syncCats } from "./category-nav.js";
 
@@ -19,7 +19,7 @@ function render(list){
     const items = list.filter(e=>e.c===k); if(!items.length) return;
     html += sectionHTML({key:k, num:String(i+1).padStart(2,"0"), title:CATS[k][1], titleUa:CATS[k][0], body:items.map(entry).join("")});
   });
-  out.innerHTML = html || `<div class="l-empty">Nic nie znaleziono. Spróbuj krótszego słowa albo nazwy po angielsku.</div>`;
+  out.innerHTML = html || emptyHTML("Nic nie znaleziono. Spróbuj krótszego słowa albo nazwy po angielsku.");
   document.getElementById("count").textContent = list.length === DATA.length
     ? DATA.length + " " + plural(DATA.length,"pojęcie","pojęcia","pojęć")
     : list.length + " z " + DATA.length;

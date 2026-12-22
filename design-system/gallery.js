@@ -38,7 +38,7 @@ const tokenGroups = [...new Set(tokens.map(t => t.group))].map((title, i) => ({i
   html:`<div class="g-tokens">${tokens.filter(t => t.group === title).map(tokenHTML).join("")}</div>`}));
 
 const hex = Object.fromEntries(tokens.map(t => [t.name, t.value]));
-tokenGroups.push({id:"contrast", title:"Контраст", html:`<table class="g-pairs">${CONTRAST.map(([fg, bg, min, where]) => {
+tokenGroups.push({id:"contrast", title:"Контраст", html:`<table class="g-pairs"><tr><th>Зразок</th><th>Текст і фон</th><th>Де</th><th>Норма</th></tr>${CONTRAST.map(([fg, bg, min, where]) => {
   const r = ratio(hex[fg], hex[bg]);
   return `<tr><td><span class="g-aa" style="color:var(${fg});background:var(${bg})">Aą ${r.toFixed(1)}</span></td>
     <td><code>${fg}</code> на <code>${bg}</code></td><td>${esc(where)}</td><td>${r >= min ? "✓" : "✗"} мінімум ${min}</td></tr>`;
@@ -46,7 +46,8 @@ tokenGroups.push({id:"contrast", title:"Контраст", html:`<table class="g
 
 /* ---------- компоненти ---------- */
 let n = 0;      // демо й форми мають id: у кожному прикладі він свій
-const stateHTML = st => `<div class="g-state"><span class="g-name">${esc(st.name)}</span><div data-add="${esc(st.add)}" data-to="${esc(st.to).replace(/"/g, "&quot;")}">${uniq(st.html, "-g" + n++)}</div></div>`;
+const example = html => uniq(html, "-g" + n++).replace(' role="alert"', "");      // показаний банер — зразок, читач екрана не має оголошувати його як тривогу
+const stateHTML = st => `<div class="g-state"><span class="g-name">${esc(st.name)}</span><div lang="pl" data-add="${esc(st.add)}" data-to="${esc(st.to).replace(/"/g, "&quot;")}">${example(st.html)}</div></div>`;
 const itemHTML = ({cls, wide, states}) => {
   const doc = design.components[cls];
   return `<section class="g-item" id="${cls}"><h3>${esc(doc.title)} <code>.${cls}</code></h3>${markdown(doc.text)}

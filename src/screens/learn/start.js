@@ -8,9 +8,10 @@ import { plural } from "../../lib/text.js";
 import { pageHeadHTML, rowHTML, rowNumHTML } from "../../ui/components.js";
 import { ICON } from "../../ui/icons.js";
 import { go } from "../nav.js";
-import { view } from "./view.js";
+import { noteFocus, restoreFocus, view } from "./view.js";
 
 export function renderStart(){
+  noteFocus();
   const d = dueList().length, n = newList().length;
   const pool = DATA.filter(inSel);
   const learned = pool.filter(e => boxOf(e.id) >= 3).length;
@@ -40,6 +41,7 @@ export function renderStart(){
            : "Wybrane kategorie nie mają takich zestawów", end:rowNumHTML(Math.min(PAIR_LEN,pairs))})}
      </div>
    </div>`;
+  restoreFocus();
   const on = (id, fn) => { const b = document.getElementById(id); if(b && !b.disabled) b.onclick = fn; };
   on("m-new",  () => { startNew();  go.card(); });
   on("m-rev",  () => { startRev();  go.card(); });
