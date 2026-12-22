@@ -43,7 +43,7 @@
 | M-12 | On-color | on-color | 1 | |
 | M-13 | Spacing shorthands | spacing utility shorthands | 1 | odstępy, marginesy — лише слова |
 | M-14 | Radius | promień narożnika | | ⚠️ |
-| M-15 | Primary / secondary / tertiary | primary / secondary / tertiary | 1 | główny / pomocniczy — не про колір |
+| M-15 | Primary / secondary / tertiary | primary / secondary / tertiary | 1 | główny / pomocniczy у джерелах — про осі графіка й бічні панелі |
 | M-16 | Accent / brand | akcent / kolor wyróżnienia | | ⚠️ вендори розходяться |
 | M-17 | Neutral | neutralny | | ⚠️ лише LibreOffice |
 | M-18 | Surface / surface container | surface | 1 | «powierzchnia» — інший сенс |

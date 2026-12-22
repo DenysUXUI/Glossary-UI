@@ -9,20 +9,20 @@
 
 1. Агент добре читає код сам. У `CLAUDE.md` варто писати лише те, чого в коді не видно: правила, пастки, команди.
 2. Застарілий документ гірший за відсутній: агент вірить йому більше, ніж коду.
-3. Написане правило агенти виконують частково, перевірене машиною — майже завжди.
+3. Написане правило агенти виконують частково, перевірене машиною — помітно частіше.
 4. Для маленького проєкту вистачає одного короткого системного файлу, кількох живих документів і однієї команди перевірок. Агентів, чужих скілів і десятків хуків у схожих проєктах потім позбуваються.
 
 ## Системний промпт і налаштування Claude
 
 | Що зробили | На чому стоїть |
 |---|---|
-| `CLAUDE.md` до 200 рядків, бажано близько 100 | ✅ «target under 200 lines per CLAUDE.md file» ([документація](https://code.claude.com/docs/en/memory)). У 29 прочитаних репозиторіях медіана 138 рядків. ⚠️ Дослідження зв'язку між довжиною й успіхом не знайшли ([2602.11988](https://arxiv.org/abs/2602.11988) 🔎), тому межа — порада виробника |
+| `CLAUDE.md` до 120 рядків, після 200 перевірка стає червоною | ✅ «тримайте CLAUDE.md у межах 200 рядків» ([документація](https://code.claude.com/docs/en/memory)). У 29 прочитаних репозиторіях медіана 138 рядків. ⚠️ Дослідження зв'язку між довжиною й успіхом не знайшли ([2602.11988](https://arxiv.org/abs/2602.11988) 🔎), тому межа — порада виробника |
 | Немає опису папок і архітектури в `CLAUDE.md` | ✅ це в списку «що можна припинити робити» ([best practices](https://code.claude.com/docs/en/best-practices)) |
-| Команда перевірки стоїть майже на початку | ✅ «the single most useful line in your CLAUDE.md is the command that runs it» (там само). Те саме в огляді 2500 файлів `agents.md` від [GitHub](https://github.blog/ai-and-ml/github-copilot/how-to-write-a-great-agents-md-lessons-from-over-2,500-repositories/) 🔎 |
+| Команда перевірки стоїть майже на початку | ✅ «найкорисніший рядок у CLAUDE.md — команда, яка її запускає» (там само). Те саме в огляді 2500 файлів `agents.md` від [GitHub](https://github.blog/ai-and-ml/github-copilot/how-to-write-a-great-agents-md-lessons-from-over-2,500-repositories/) 🔎 |
 | Таблиця «працюєш над X → прочитай Y» | ✅ найближчий за розміром зразок: [kokochan7/pokemon](https://github.com/kokochan7/pokemon/blob/main/CLAUDE.md), статична сторінка без фреймворку |
 | «Код перемагає документ», і розбіжність треба назвати | 🔎 застарілому файлу агенти вірили у 90 % випадків, з одним таким реченням у 91 % слухались коду ([2610.30571](https://arxiv.org/abs/2610.30571)) |
 | Правила за папками в `.claude/rules/` | ✅ завантажуються лише для відповідних файлів ([memory](https://code.claude.com/docs/en/memory)) |
-| Перевірка після кожної відповіді (Stop hook) | ✅ «Give Claude something it can run that comes back pass or fail» ([best practices](https://code.claude.com/docs/en/best-practices)). 🔎 Перевірені правила виконано у 88 % випадків, написані — у 67 % ([2603.00822](https://arxiv.org/abs/2603.00822)) |
+| Перевірка після відповіді, якщо є зміни, ще не збережені комітом (Stop hook) | ✅ «дайте Claude те, що він може запустити і що відповість: пройшло чи ні» ([best practices](https://code.claude.com/docs/en/best-practices)). 🔎 Перевірені правила виконано у 88 % випадків, написані — у 67 % ([2603.00822](https://arxiv.org/abs/2603.00822)) |
 | Один скіл, жодного агента | ✅ невживані скіли й агенти видаляють: [14 скопійованих скілів, 0 використань](https://github.com/lednhatkhanh/clippings/pull/43). 🔎 Скіли, які модель написала сама собі, погіршували результат ([2602.12670](https://arxiv.org/abs/2602.12670)) |
 
 ## Документи
@@ -38,7 +38,7 @@
 
 | Що зробили | На чому стоїть |
 |---|---|
-| Значення в CSS, у `DESIGN.md` лише правила й назви | ✅ так зробили Microsoft [FAST](https://github.com/microsoft/fast/tree/main/examples/design-system) і [watchdog #735](https://github.com/kzndotsh/watchdog/pull/735): «the CSS stays the sole source of truth». Формат [design.md](https://github.com/google-labs-code/design.md) має статус alpha |
+| Значення в CSS, у `DESIGN.md` лише правила й назви | ✅ так зробили Microsoft [FAST](https://github.com/microsoft/fast/tree/main/examples/design-system) і [watchdog #735](https://github.com/kzndotsh/watchdog/pull/735): «єдине джерело правди — CSS». Формат [design.md](https://github.com/google-labs-code/design.md) має статус alpha |
 | Жива галерея на тих самих стилях і функціях | ✅ Storybook для простого HTML не дає опису компонентів агенту ([таблиця підтримки](https://github.com/storybookjs/storybook/blob/next/docs/ai/reference/manifests.mdx)) і потребує збірки |
 | Перевірка, що код, документ і галерея збігаються | ✅ [TrueTunes #121](https://github.com/TrueNorthIT/TrueTunes/pull/121): така перевірка знайшла близько 40 неописаних токенів |
 | Немає збережених еталонів знімків | ✅ рендеринг залежить від системи й заліза ([Playwright](https://raw.githubusercontent.com/microsoft/playwright/main/docs/src/test-snapshots-js.md)) |
