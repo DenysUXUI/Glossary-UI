@@ -25,7 +25,7 @@
 
 Після цього на сайт потрапляє лише те, що пройшло перевірки, одним зібраним файлом. Старий режим повертається там само: Source → «Deploy from a branch» → `main` і `/ (root)` → Save.
 
-⚠️ Перед кроком 1 нову структуру вже має бути злито в `main`: до того кнопки «Run workflow» немає. Крок 3 роби одразу після кроку 2: документація GitHub не каже, що показує сайт у проміжку.
+⚠️ Крок 3 роби одразу після кроку 2: документація GitHub не каже, що показує сайт у проміжку. Кнопки «Run workflow» немає → pull request №5 ще не злито в `main`.
 
 Джерела: [джерело публікації Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), [ручний запуск](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow).
 

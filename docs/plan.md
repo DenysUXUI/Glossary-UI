@@ -17,7 +17,7 @@
 
 ## Робить власник, один раз
 
-- [ ] Злити гілку `claude/amazing-ride-qtgba5` (нова структура проєкту) в `main`. Кроки: «Звичайний випуск» у [release.md](release.md)
+- [x] Злити нову структуру проєкту в `main`: [pull request №5](https://github.com/DenysUXUI/Glossary-UI/pull/5)
 - [ ] Увімкнути випуск через перевірки: Settings → Pages → Source → GitHub Actions. Кроки в [release.md](release.md)
 - [ ] За бажання захистити `main` від випадкових змін: Settings → Branches → додати правило для `main` → **Require status checks to pass before merging** → знайти «Перевірки» → Create. Тоді GitHub не дасть злити зміну з червоними перевірками ([джерело](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule))
 
