@@ -1,6 +1,6 @@
 // Локальний перегляд: npm start → http://localhost:4173
 // Потрібен, бо браузер не вантажить модулі з файлу, відкритого подвійним кліком (file://).
-import { createReadStream, existsSync, statSync } from "node:fs";
+import { createReadStream, existsSync, realpathSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,7 +11,9 @@ const TYPES = {".html":"text/html", ".js":"text/javascript", ".css":"text/css", 
 
 export function serve(port = 0, root = PROJECT){
   const server = createServer((req, res) => {
-    let path = join(root, normalize(decodeURIComponent(new URL(req.url, "http://localhost").pathname)));
+    let path;
+    try { path = join(root, normalize(decodeURIComponent(new URL(req.url, "http://localhost").pathname))); }
+    catch { res.writeHead(400).end(); return; }          // адреса на зразок /% — сервер має пережити її
     if(path !== root && !path.startsWith(root + sep)){ res.writeHead(403).end(); return; }
     if(existsSync(path) && statSync(path).isDirectory()){
       /* як на GitHub Pages: /design-system → /design-system/, інакше відносні шляхи зламаються */
@@ -29,7 +31,7 @@ export function serve(port = 0, root = PROJECT){
   });
 }
 
-if(process.argv[1] === fileURLToPath(import.meta.url)){
+if(process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)){
   const port = Number(process.env.PORT) || 4173;
   try {
     await serve(port);

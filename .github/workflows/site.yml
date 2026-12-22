@@ -1,4 +1,4 @@
-# Перевіряє кожен коміт. Коміт у main, який пройшов перевірки, стає сайтом.
+# Перевіряє проєкт щоразу, коли зміни потрапляють на GitHub. Те, що в main пройшло перевірки, стає сайтом.
 #
 # Випуск вмикається один раз: Settings → Pages → Source → GitHub Actions.
 # Поки там «Deploy from a branch», останній крок пропускається, а сайт бере файли просто з гілки main.
@@ -13,6 +13,11 @@ permissions:
   contents: read
   pages: read
 
+# У main запуски йдуть по черзі: старіший не випустить сайт після новішого. На іншій гілці новий пуш зупиняє попередню перевірку
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
   check:
     name: Перевірки
@@ -22,6 +27,9 @@ jobs:
       pages: ${{ steps.pages.outputs.source }}
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
       - run: npm ci --ignore-scripts
       - name: Код, дані, дизайн-система, документи, тести
         run: npm run check
@@ -35,7 +43,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          source=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type || echo unknown)
+          source=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type) || { echo "::error::GitHub не відповів, звідки бере сайт. Запусти ще раз: Re-run failed jobs"; exit 1; }
           echo "source=$source" >> "$GITHUB_OUTPUT"
           [ "$source" = workflow ] || echo "::notice::Випуск пропущено, сайт бере файли з гілки ($source). Увімкнути: Settings → Pages → Source → GitHub Actions"
       - uses: actions/upload-pages-artifact@v3
@@ -55,9 +63,6 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
-    concurrency:
-      group: pages
-      cancel-in-progress: false
     steps:
       - id: deploy
         uses: actions/deploy-pages@v5
