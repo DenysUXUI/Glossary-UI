@@ -18,6 +18,7 @@ concurrency:
   group: site-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
+# «Перевірки» на кожній гілці однакові з main, щоб у день випуску нічого не виконувалось уперше. Публікує лише main
 jobs:
   check:
     name: Перевірки
@@ -39,22 +40,21 @@ jobs:
         run: npm run screens -- --site
       - name: Дізнатись, звідки GitHub бере сайт
         id: pages
-        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           source=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type) || { echo "::error::GitHub не відповів, звідки бере сайт. Запусти ще раз: Re-run failed jobs"; exit 1; }
           echo "source=$source" >> "$GITHUB_OUTPUT"
-          [ "$source" = workflow ] || echo "::notice::Випуск пропущено, сайт бере файли з гілки ($source). Увімкнути: Settings → Pages → Source → GitHub Actions"
-      - uses: actions/upload-pages-artifact@v3
-        if: steps.pages.outputs.source == 'workflow'
+          [ "$source" = workflow ] || echo "::notice::Сайт бере файли просто з гілки main ($source), випуск через перевірки ще не ввімкнено. Увімкнути: Settings → Pages → Source → GitHub Actions"
+      - name: Спакувати сайт для випуску
+        uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
   release:
     name: Випуск
     needs: check
-    if: needs.check.outputs.pages == 'workflow'
+    if: github.ref == 'refs/heads/main' && needs.check.outputs.pages == 'workflow'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
