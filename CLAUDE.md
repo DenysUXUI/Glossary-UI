@@ -56,7 +56,7 @@ npm start                            # застосунок на localhost:4173,
 | Вигляд, компонент, токен, напис | [DESIGN.md](DESIGN.md) |
 | Екран або поведінка | флоу: [learn](docs/flows/learn.md) · [pairs](docs/flows/pairs.md) · [catalog](docs/flows/catalog.md) · [progress](docs/flows/progress.md) |
 | Куди покласти код | [docs/architecture.md](docs/architecture.md) |
-| Перевірки, новий стан, iPhone | [docs/testing.md](docs/testing.md) |
+| Перевірки, новий стан, помилка від людини, iPhone | [docs/testing.md](docs/testing.md) |
 | Випуск, «сайт не оновився» | [docs/release.md](docs/release.md) |
 
 `docs/archive/` описує минуле, у роботі на нього не спирайся.
@@ -67,7 +67,7 @@ npm start                            # застосунок на localhost:4173,
 - `_site/` і `screens/` створюють команди. Правки руками там зникнуть.
 - Демо в навчанні видно до відповіді, тому польського терміна в ньому бути не може.
 - Safari й iPhone в контейнері немає. Пиши «перевірено в Chromium» і давай власнику кроки «На iPhone» з [docs/testing.md](docs/testing.md).
-- Живий сайт із хмарного контейнера може не відкритись. Зібрану версію перевіряй на місці: `npm run build`, далі `npm run screens -- --site`.
+- Живий сайт відкривається лише з хмарного середовища, де дозволено `denysuxui.github.io`. Зібрану версію перевіряй на місці: `npm run build`, далі `npm run screens -- --site`.
 
 ## Як звітувати
 
